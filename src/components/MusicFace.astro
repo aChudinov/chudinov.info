@@ -32,10 +32,11 @@ const ICON: Record<string, string> = {
 interface SceneItem { name: string; year?: string; role?: string; place?: string; txt: string; note?: string; logo?: string; href?: string }
 interface SceneCat { id: string; tagKey: any; bodyKey: any; real?: boolean; items: SceneItem[] }
 const SCENE: SceneCat[] = [
-  { id: 'bands', tagKey: 'music.scene.c1t' as const, bodyKey: 'music.scene.c1b' as const, items: [
-    { name: 'Mountain Line', year: '2016–19', role: 'banjo · lead breaks', txt: 'A four-piece bluegrass band — club nights and regional festivals.' },
-    { name: 'The Ferry Jam', year: '2019–22', role: 'banjo · harmony', txt: 'A loose pickup band for the summer river sessions.' },
-    { name: 'Hollow Road', year: '2021–', role: 'banjo', txt: 'Current trio — traditional sets with a modern edge.' },
+  { id: 'bands', tagKey: 'music.scene.c1t' as const, bodyKey: 'music.scene.c1b' as const, real: true, items: [
+    { name: 'Barbecue', place: 'Czech Republic', logo: '/img/band-barbecue.png',
+      txt: 'A Czech bluegrass band — traditional and modern tunes with originals, played with plenty of energy and humour.',
+      note: 'The band I play in — originals and standards, a lot of laughs, and most of my time on stage. [my note — to update]',
+      href: 'https://barbecueband.cz' },
   ] },
   { id: 'festivals', tagKey: 'music.scene.c2t' as const, bodyKey: 'music.scene.c2b' as const, real: true, items: [
     { name: 'Bluegrass in La Roche', place: 'La Roche-sur-Foron, France', logo: '/img/festival-laroche.png',
