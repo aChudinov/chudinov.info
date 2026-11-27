@@ -42,21 +42,31 @@ interface SceneCat { id: string; tagKey: any; bodyKey: any; real?: boolean; coll
 // deterministic pseudo-waveform for the little audio player (no Math.random at build)
 const WAVE = Array.from({ length: 44 }, (_, i) => +(0.26 + 0.74 * Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23))).toFixed(3));
 
-// dystonia diagram geometry — a schematic right picking hand (three-finger style:
-// thumb + index + middle) over banjo strings. Computed, not hand-typed.
+// dystonia diagram geometry — a schematic right hand (filled palm + four fanned
+// fingers + thumb) over banjo strings; the middle finger curls. Fingers point
+// down (picking); fan angles + a length arc make it read as a hand. Computed.
 const DYS = (() => {
-  const barY = 98;
-  const strings = [150, 185, 220, 255, 290];
-  const finger = (x: number, segs: number[]) => { let y = barY; const joints = [{ x, y }]; for (const L of segs){ y += L; joints.push({ x, y }); } return { x, joints }; };
+  const strings = [160, 195, 230, 265, 300];
+  const dir = (deg: number) => { const a = deg * Math.PI / 180; return { x: Math.sin(a), y: Math.cos(a) }; }; // 0°=down, +=splay right
+  const finger = (bx: number, by: number, deg: number, segs: number[]) => {
+    const d = dir(deg); let x = bx, y = by; const joints = [{ x: +x.toFixed(1), y: +y.toFixed(1) }];
+    for (const L of segs){ x += L * d.x; y += L * d.y; joints.push({ x: +x.toFixed(1), y: +y.toFixed(1) }); }
+    return { joints };
+  };
   const pts = (j: { x: number; y: number }[]) => j.map((p) => `${p.x},${p.y}`).join(' ');
   return {
-    barY, strings, pts,
-    index: finger(185, [58, 34, 22]),
-    middle: finger(220, [66, 40, 26]),               // joints: base, pip, dip, tip
-    thumb: [{ x: 166, y: 106 }, { x: 150, y: 150 }, { x: 146, y: 182 }],
+    strings, pts,
+    palm: { x: 164, y: 80, w: 118, h: 42, rx: 22 },
+    wrist: { x: 198, y: 56, w: 48, h: 30, rx: 15 },
+    index: finger(180, 116, -13, [52, 32, 21]),
+    middle: finger(208, 112, 1, [62, 38, 25]),        // joints: base, pip, dip, tip
+    ring: finger(236, 116, 13, [54, 33, 21]),
+    pinky: finger(262, 122, 26, [40, 26, 16]),
+    thumb: { joints: [{ x: 164, y: 108 }, { x: 140, y: 143 }, { x: 132, y: 174 }] },
   };
 })();
 const M = DYS.middle.joints; // [base, pip, dip, tip] — pivots for the curl groups
+const DYS_STATIC = [DYS.index, DYS.ring, DYS.pinky]; // the non-curling fingers
 const SCENE: SceneCat[] = [
   { id: 'bands', tagKey: 'music.scene.c1t' as const, bodyKey: 'music.scene.c1b' as const, real: true, items: [
     { name: 'Barbecue', year: '2016 – now', place: 'Czech Republic', logo: '/img/band-barbecue.png',
@@ -426,20 +436,20 @@ const SCENE: SceneCat[] = [
   .mface .mf-dys-panel{margin-bottom:1.5rem}
   .mface .mf-dys-art{display:block;width:100%;max-width:300px;height:auto;margin-inline:auto}
   .mface .mf-dys-string{stroke:#5b5446;stroke-width:1.4;opacity:.2}
-  .mface .mf-dys-bar{fill:var(--mf-on-paper)}
-  .mface .mf-dys-bone{fill:none;stroke:var(--mf-on-paper);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+  .mface .mf-dys-palm{fill:var(--mf-on-paper)}
+  .mface .mf-dys-bone{fill:none;stroke:var(--mf-on-paper);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
   .mface .mf-dys-joint{fill:var(--mf-paper-2);stroke:var(--mf-on-paper);stroke-width:2}
   .mface .mf-dys-tip{fill:var(--mf-on-paper)}
   .mface .mf-dys-knuckle{fill:var(--mf-accent)}
   .mface .mf-dys-bone.mf-dys-live{stroke:var(--mf-accent)}
   .mface .mf-dys-joint.mf-dys-live{fill:var(--mf-paper-2);stroke:var(--mf-accent)}
   .mface .mf-dys-d .mf-dys-tip{fill:var(--mf-accent)}
-  .mface .mf-dys-ghost{fill:none;stroke:var(--mf-on-paper-soft);stroke-width:2;stroke-dasharray:3 6;stroke-linecap:round;opacity:.5}
+  .mface .mf-dys-ghost{fill:none;stroke:var(--mf-on-paper-soft);stroke-width:4;stroke-dasharray:2 8;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
   .mface .mf-dys-anno{font-family:var(--mf-mono);font-size:12px;fill:var(--mf-accent-ink)}
   /* the curl: nested groups pivot at each joint; angles cascade so it rolls up, not folds flat */
-  .mface .mf-dys-p{transform-box:view-box;transform-origin:220px 98px;animation:mf-dys-p 7s ease-in-out infinite}
-  .mface .mf-dys-m{transform-box:view-box;transform-origin:220px 164px;animation:mf-dys-m 7s ease-in-out infinite}
-  .mface .mf-dys-d{transform-box:view-box;transform-origin:220px 204px;animation:mf-dys-d 7s ease-in-out infinite}
+  .mface .mf-dys-p{transform-box:view-box;transform-origin:208px 112px;animation:mf-dys-p 7s ease-in-out infinite}
+  .mface .mf-dys-m{transform-box:view-box;transform-origin:209px 174px;animation:mf-dys-m 7s ease-in-out infinite}
+  .mface .mf-dys-d{transform-box:view-box;transform-origin:210px 212px;animation:mf-dys-d 7s ease-in-out infinite}
   @keyframes mf-dys-p{0%,42%{transform:rotate(0)}64%,80%{transform:rotate(32deg)}100%{transform:rotate(0)}}
   @keyframes mf-dys-m{0%,44%{transform:rotate(0)}66%,80%{transform:rotate(116deg)}100%{transform:rotate(0)}}
   @keyframes mf-dys-d{0%,46%{transform:rotate(0)}68%,80%{transform:rotate(62deg)}100%{transform:rotate(0)}}
@@ -782,28 +792,22 @@ const SCENE: SceneCat[] = [
       <div class="mf-fp" data-k="3" hidden>
         <p class="mf-fp-h">{t('music.fact3.h')}</p>
         <div class="mf-panel mf-dys-panel">
-          <svg class="mf-dys-art" viewBox="120 40 230 290" role="img" aria-label={t('music.dystonia.art.aria')}>
-            {DYS.strings.map((x) => <line class="mf-dys-string" x1={x} y1="46" x2={x} y2="314" />)}
-            <rect class="mf-dys-bar" x="150" y="90" width="80" height="16" rx="8" />
-            <polyline class="mf-dys-bone" points={DYS.pts(DYS.thumb)} />
-            {DYS.thumb.map((p) => <circle class="mf-dys-joint" cx={p.x} cy={p.y} r="3.5" />)}
-            <polyline class="mf-dys-bone" points={DYS.pts(DYS.index.joints)} />
-            {DYS.index.joints.map((p) => <circle class="mf-dys-joint" cx={p.x} cy={p.y} r="3.5" />)}
-            <polyline class="mf-dys-ghost" points={DYS.pts(DYS.middle.joints)} />
-            <circle class="mf-dys-knuckle" cx={M[0].x} cy={M[0].y} r="4.5" />
+          <svg class="mf-dys-art" viewBox="116 46 200 295" role="img" aria-label={t('music.dystonia.art.aria')}>
+            {DYS.strings.map((x) => <line class="mf-dys-string" x1={x} y1="50" x2={x} y2="332" />)}
+            <polyline class="mf-dys-bone" points={DYS.pts(DYS.thumb.joints)} />
+            {DYS_STATIC.map((f) => <polyline class="mf-dys-bone" points={DYS.pts(f.joints)} />)}
+            <rect class="mf-dys-palm" x={DYS.wrist.x} y={DYS.wrist.y} width={DYS.wrist.w} height={DYS.wrist.h} rx={DYS.wrist.rx} />
+            <rect class="mf-dys-palm" x={DYS.palm.x} y={DYS.palm.y} width={DYS.palm.w} height={DYS.palm.h} rx={DYS.palm.rx} />
+            <polyline class="mf-dys-ghost" points={DYS.pts(M)} />
             <g class="mf-dys-p">
               <line class="mf-dys-bone mf-dys-live" x1={M[0].x} y1={M[0].y} x2={M[1].x} y2={M[1].y} />
-              <circle class="mf-dys-joint mf-dys-live" cx={M[1].x} cy={M[1].y} r="4" />
               <g class="mf-dys-m">
                 <line class="mf-dys-bone mf-dys-live" x1={M[1].x} y1={M[1].y} x2={M[2].x} y2={M[2].y} />
-                <circle class="mf-dys-joint mf-dys-live" cx={M[2].x} cy={M[2].y} r="4" />
                 <g class="mf-dys-d">
                   <line class="mf-dys-bone mf-dys-live" x1={M[2].x} y1={M[2].y} x2={M[3].x} y2={M[3].y} />
-                  <circle class="mf-dys-tip" cx={M[3].x} cy={M[3].y} r="5.5" />
                 </g>
               </g>
             </g>
-            <text class="mf-dys-anno" x="250" y="150">// {t('music.dystonia.anno')}</text>
           </svg>
           <p class="mf-fbcaption">{t('music.dystonia.caption')}</p>
         </div>
