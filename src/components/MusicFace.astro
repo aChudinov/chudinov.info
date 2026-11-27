@@ -30,8 +30,8 @@ const ICON: Record<string, string> = {
 // Scene sub-page content. `real` pages hold true entries (camps); the rest are
 // clearly-marked SAMPLE placeholders to be replaced (and translated) later.
 interface SceneMedia { kind: 'video' | 'photos' | 'audio'; yt?: string; poster?: string; caption?: string; images?: { src: string; alt: string }[]; src?: string; title?: string }
-interface SceneItem { name: string; year?: string; role?: string; place?: string; txt: string; note?: string; logo?: string; href?: string; media?: SceneMedia }
-interface SceneCat { id: string; tagKey: any; bodyKey: any; real?: boolean; items: SceneItem[] }
+interface SceneItem { name: string; year?: string; role?: string; place?: string; txt: string; body?: string; note?: string; logo?: string; href?: string; media?: SceneMedia }
+interface SceneCat { id: string; tagKey: any; bodyKey: any; real?: boolean; collapsible?: boolean; items: SceneItem[] }
 // deterministic pseudo-waveform for the little audio player (no Math.random at build)
 const WAVE = Array.from({ length: 44 }, (_, i) => +(0.26 + 0.74 * Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23))).toFixed(3));
 const SCENE: SceneCat[] = [
@@ -68,16 +68,19 @@ const SCENE: SceneCat[] = [
       note: 'The one I always come back to: a week in the Italian hills where the jams run past midnight and nobody is in a hurry. [my note — to update]',
       href: 'https://minieracustica.eu' },
   ] },
-  { id: 'projects', tagKey: 'music.scene.c4t' as const, bodyKey: 'music.scene.c4b' as const, real: true, items: [
-    { name: 'Home recording', txt: 'A banjo roll tracked at home — a little geeky audio player for the clips I make. [demo audio — to replace]',
+  { id: 'projects', tagKey: 'music.scene.c4t' as const, bodyKey: 'music.scene.c4b' as const, real: true, collapsible: true, items: [
+    { name: 'Studio session', txt: 'A guest recording with friends.',
+      body: '[Longer write-up goes here — how it came together, who played, what came out of it. Opens with the item.] This one carries an audio clip.',
       media: { kind: 'audio', src: '/audio/demo-roll.mp3', title: 'forward roll — demo' } },
-    { name: 'Photos', txt: 'Stills from the road — one, two or three per project. [demo photos — to replace]',
+    { name: 'Live guest spot', txt: 'Sitting in with another band.',
+      body: '[Longer write-up goes here. A photo or two (up to three) open below.]',
       media: { kind: 'photos', images: [
         { src: '/img/alexey-live.jpg', alt: 'Alexey playing banjo live on stage' },
         { src: '/img/father-guitar.jpg', alt: 'A guitar performance still' },
       ] } },
-    { name: 'Live clip', txt: 'A video from a set or a session — drops a YouTube clip in here. [demo video — to replace]',
-      media: { kind: 'video', caption: 'a live clip' } },
+    { name: 'Video collab', txt: 'A filmed collaboration.',
+      body: '[Longer write-up goes here. A video drops in below.]',
+      media: { kind: 'video', caption: 'a collab clip' } },
   ] },
 ];
 ---
@@ -345,6 +348,23 @@ const SCENE: SceneCat[] = [
   .mface .mf-audio.is-playing .mf-audio-bar.on{animation:mf-eq .9s ease-in-out infinite;animation-delay:calc(var(--i,0)*-55ms)}
   @keyframes mf-eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
   @media(prefers-reduced-motion:reduce){.mface .mf-audio.is-playing .mf-audio-bar.on{animation:none}}
+  /* collapsible collaboration items: title + short desc; media/long text on open */
+  .mface .mf-collap{padding:0}
+  .mface .mf-collap-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;
+    appearance:none;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:1.05rem 1.15rem}
+  .mface .mf-collap-head:focus-visible{outline:2.5px solid var(--mf-accent-ink);outline-offset:-3px;border-radius:10px}
+  .mface .mf-collap-tt{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+  .mface .mf-collap-head .mf-entry-name{font-size:1rem}
+  .mface .mf-collap-desc{color:var(--mf-on-paper-soft);font-size:.9rem;line-height:1.5}
+  .mface .mf-collap-chev{flex:none;color:var(--mf-accent-ink);display:grid;place-items:center;transition:transform .3s var(--mf-ease)}
+  .mface .mf-collap-chev svg{width:20px;height:20px;display:block}
+  .mface .mf-collap.is-open .mf-collap-chev{transform:rotate(180deg)}
+  .mface .mf-collap-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--mf-ease)}
+  .mface .mf-collap.is-open .mf-collap-panel{grid-template-rows:1fr}
+  .mface .mf-collap-inner{overflow:hidden;min-height:0;padding:0 1.15rem}
+  .mface .mf-collap.is-open .mf-collap-inner{padding-bottom:1.15rem}
+  .mface .mf-collap-body{margin:0;color:var(--mf-on-paper);line-height:1.6;max-width:60ch}
+  @media(prefers-reduced-motion:reduce){.mface .mf-collap-panel{transition:none}}
   .mface .mf-entry-top{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
   .mface .mf-entry-name{margin:0;font-size:1rem;font-weight:650;color:var(--mf-on-paper);line-height:1.3}
   .mface .mf-entry-year{flex:none;font-family:var(--mf-mono);font-size:.72rem;color:var(--mf-accent-ink)}
@@ -532,18 +552,34 @@ const SCENE: SceneCat[] = [
             {!s.real && <p class="mf-sample">{t('music.scene.sample')}</p>}
             <div class:list={["mf-entries", { "mf-entries--rich": s.real }]}>
               {s.items.map((it) => {
+                const collap = s.collapsible;
                 const Tag = it.href ? 'a' : 'article';
                 const linkAttrs = it.href ? { href: it.href, target: '_blank', rel: 'noopener noreferrer' } : {};
                 return (
-                  <Tag class:list={["mf-entry", { "mf-entry--rich": it.logo }]} {...linkAttrs}>
+                  <Tag class:list={["mf-entry", { "mf-entry--rich": it.logo, "mf-collap": collap }]} {...linkAttrs}>
                     {it.logo && <span class="mf-entry-logo"><img src={it.logo} alt={`${it.name} logo`} loading="lazy" decoding="async" /></span>}
                     <div class="mf-entry-main">
-                      <div class="mf-entry-top">
-                        <h4 class="mf-entry-name">{it.name}</h4>
-                        {it.year && <span class="mf-entry-year">{it.year}</span>}
-                      </div>
-                      {(it.place || it.role) && <p class="mf-entry-role">{it.place || it.role}</p>}
-                      <p class="mf-entry-txt">{it.txt}</p>
+                      {collap ? (
+                        <button type="button" class="mf-collap-head" aria-expanded="false">
+                          <span class="mf-collap-tt">
+                            <span class="mf-entry-name">{it.name}</span>
+                            <span class="mf-collap-desc">{it.txt}</span>
+                          </span>
+                          <span class="mf-collap-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+                        </button>
+                      ) : (
+                        <>
+                          <div class="mf-entry-top">
+                            <h4 class="mf-entry-name">{it.name}</h4>
+                            {it.year && <span class="mf-entry-year">{it.year}</span>}
+                          </div>
+                          {(it.place || it.role) && <p class="mf-entry-role">{it.place || it.role}</p>}
+                          <p class="mf-entry-txt">{it.txt}</p>
+                        </>
+                      )}
+                    <div class:list={[{ "mf-collap-panel": collap }]} inert={collap ? true : undefined}>
+                    <div class:list={[{ "mf-collap-inner": collap }]}>
+                      {it.body && <p class="mf-collap-body">{it.body}</p>}
                       {it.note && <p class="mf-entry-note">{it.note}</p>}
                       {it.media?.kind === 'video' && (
                         <figure class="mf-vid mf-proj-media">
@@ -583,6 +619,8 @@ const SCENE: SceneCat[] = [
                         </div>
                       )}
                       {it.href && <span class="mf-entry-go">{t('music.scene.visit')} <span class="mf-entry-ext" aria-hidden="true">↗</span></span>}
+                    </div>
+                    </div>
                     </div>
                   </Tag>
                 );
@@ -716,6 +754,14 @@ const SCENE: SceneCat[] = [
     function resetSub(p){
       var subs = p.querySelectorAll('[data-sv]');
       for (var i = 0; i < subs.length; i++){ subs[i].hidden = subs[i].getAttribute('data-sv') !== 'list'; }
+      // collapse any opened collaboration cards and stop their audio
+      var opens = p.querySelectorAll('.mf-collap.is-open');
+      for (var j = 0; j < opens.length; j++){
+        opens[j].classList.remove('is-open');
+        var h = opens[j].querySelector('.mf-collap-head'); if (h) h.setAttribute('aria-expanded', 'false');
+        var pn = opens[j].querySelector('.mf-collap-panel'); if (pn) pn.setAttribute('inert', '');
+        var a = opens[j].querySelector('audio'); if (a) a.pause();
+      }
     }
     var lastCard = null;
     root.addEventListener('click', function(e){
@@ -765,6 +811,17 @@ const SCENE: SceneCat[] = [
         if (!audio.duration) return;
         if (e.key === 'ArrowRight'){ e.preventDefault(); audio.currentTime = Math.min(audio.duration, audio.currentTime + 2); paint(); }
         else if (e.key === 'ArrowLeft'){ e.preventDefault(); audio.currentTime = Math.max(0, audio.currentTime - 2); paint(); }
+      });
+    });
+
+    // collapsible collaboration cards (title + short desc; media/long text on open)
+    [].slice.call(root.querySelectorAll('.mf-collap .mf-collap-head')).forEach(function(head){
+      head.addEventListener('click', function(){
+        var card = head.closest('.mf-collap'), open = card.classList.toggle('is-open');
+        head.setAttribute('aria-expanded', String(open));
+        var panel = card.querySelector('.mf-collap-panel');
+        if (panel){ if (open) panel.removeAttribute('inert'); else panel.setAttribute('inert', ''); }
+        if (!open){ var a = card.querySelector('audio'); if (a) a.pause(); }
       });
     });
 
