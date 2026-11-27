@@ -33,10 +33,16 @@ interface SceneItem { name: string; year?: string; role?: string; place?: string
 interface SceneCat { id: string; tagKey: any; bodyKey: any; real?: boolean; items: SceneItem[] }
 const SCENE: SceneCat[] = [
   { id: 'bands', tagKey: 'music.scene.c1t' as const, bodyKey: 'music.scene.c1b' as const, real: true, items: [
-    { name: 'Barbecue', place: 'Czech Republic', logo: '/img/band-barbecue.png',
+    { name: 'Barbecue', year: '2016 – now', place: 'Czech Republic', logo: '/img/band-barbecue.png',
       txt: 'A Czech bluegrass band — traditional and modern tunes with originals, played with plenty of energy and humour.',
       note: 'The band I play in — originals and standards, a lot of laughs, and most of my time on stage. [my note — to update]',
       href: 'https://barbecueband.cz' },
+    { name: 'Happy Penguins', year: '2012 – 2016', place: 'Moscow, Russia', logo: '/img/band-happy-penguins.png',
+      txt: 'A Moscow bluegrass band — banjo, mandolin, guitar and upright bass on the bluegrass and old-time songbook.',
+      note: 'Good-time Moscow bluegrass — stages, parties and a lot of fun before I moved west. [my note — to update]' },
+    { name: 'Red Brick Boys', year: '2009 – 2015', place: 'Moscow, Russia', logo: '/img/band-redbrickboys.png',
+      txt: 'A Moscow roots band named for the city’s red-brick streets — traditional old-time and bluegrass.',
+      note: 'Where I really learned the instrument — cutting my teeth in a city with barely a bluegrass scene. [my note — to update]' },
   ] },
   { id: 'festivals', tagKey: 'music.scene.c2t' as const, bodyKey: 'music.scene.c2b' as const, real: true, items: [
     { name: 'Bluegrass in La Roche', place: 'La Roche-sur-Foron, France', logo: '/img/festival-laroche.png',
@@ -287,7 +293,7 @@ const SCENE: SceneCat[] = [
   /* rich entries (camps): logo + a personal note. One column; logo left on wider screens */
   .mface .mf-entries--rich{grid-template-columns:1fr}
   .mface .mf-entry-logo{display:flex;align-items:center;justify-content:center;height:78px;margin-bottom:.95rem;
-    padding:.6rem .8rem;background:var(--mf-paper);border:1px solid var(--mf-paper-line);border-radius:9px}
+    padding:.6rem .8rem;background:#fff;border:1px solid var(--mf-paper-line);border-radius:9px}
   .mface .mf-entry-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
   .mface .mf-entry-note{margin:.7rem 0 0;padding-left:.75rem;border-left:2px solid var(--mf-accent);
     color:var(--mf-on-paper);font-size:.9rem;line-height:1.55;font-style:italic}
