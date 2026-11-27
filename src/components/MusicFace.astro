@@ -65,7 +65,7 @@ const mf = {
     .mface .mf-title{font-size:clamp(1.9rem,3.2vw,3rem)}
     .mface .mf-menu-hint{margin:.4rem 0 .8rem}
     .mface .mf-instr{flex:1 1 0;min-height:0;height:auto;width:100%;aspect-ratio:auto;margin:0;overflow:hidden}
-    .mface .mf-stage{margin-top:0;padding:clamp(2rem,4vw,3.5rem) 0 clamp(2rem,4vw,3.5rem) clamp(2rem,4vw,3.5rem);grid-column:2}
+    .mface .mf-stage{margin-top:0;padding:clamp(1.5rem,2.6vw,2.6rem) 0 clamp(2rem,4vw,3.5rem) clamp(2rem,4vw,3.5rem);grid-column:2}
     /* full-width footer bar, pinned to the bottom (content aligned to the shared grid) */
     .mface .mfoot{position:sticky;bottom:0;z-index:5;min-height:var(--mf-foot-h);display:flex;align-items:center;
       padding-block:0;background:var(--mf-paper);border-top:1px solid var(--mf-paper-line)}
@@ -110,7 +110,7 @@ const mf = {
   }
 
   /* ---- fact stage ---- */
-  .mface .mf-stage{margin-top:clamp(2.2rem,5vw,3.2rem);min-height:clamp(200px,30vh,300px)}
+  .mface .mf-stage{margin-top:0;min-height:clamp(200px,30vh,300px)}
   .mface .mf-fp[hidden]{display:none}
   .mface .mf-fp{animation:mf-fade .4s ease}
   @keyframes mf-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
