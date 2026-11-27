@@ -37,10 +37,15 @@ const SCENE: SceneCat[] = [
     { name: 'The Ferry Jam', year: '2019–22', role: 'banjo · harmony', txt: 'A loose pickup band for the summer river sessions.' },
     { name: 'Hollow Road', year: '2021–', role: 'banjo', txt: 'Current trio — traditional sets with a modern edge.' },
   ] },
-  { id: 'festivals', tagKey: 'music.scene.c2t' as const, bodyKey: 'music.scene.c2b' as const, items: [
-    { name: 'Spring Bluegrass Weekend', year: '2017 · 18 · 19', role: 'main stage · jams', txt: 'Three summers on the bill, from first sets to 2am picking.' },
-    { name: 'Riverside Pickin’', year: '2018–21', role: 'open-air stage', txt: 'The outdoor stage by the water — rain or shine.' },
-    { name: 'Winter Strings', year: '2022', role: 'workshop', txt: 'An indoor festival with a banjo workshop track.' },
+  { id: 'festivals', tagKey: 'music.scene.c2t' as const, bodyKey: 'music.scene.c2b' as const, real: true, items: [
+    { name: 'Bluegrass in La Roche', place: 'La Roche-sur-Foron, France', logo: '/img/festival-laroche.png',
+      txt: 'Five days of bluegrass in a medieval Alpine town near Geneva — two stages, camps and jams.',
+      note: 'Europe’s great bluegrass summer meet-up: cobbled streets, mountain air, and picking that spills out of every corner until dawn. [my note — to update]',
+      href: 'https://bluegrassinlaroche.org' },
+    { name: 'AL RAS', place: 'Barcelona, Spain', logo: '/img/festival-alras.png',
+      txt: 'Bluegrass and old-time in Barcelona — a festival built by the scene it grew, going since 1998.',
+      note: 'A warm Catalan welcome and old-time jams under the Barcelona sun — proof the music travels anywhere. [my note — to update]',
+      href: 'https://alrasfestival.com' },
   ] },
   { id: 'camps', tagKey: 'music.scene.c3t' as const, bodyKey: 'music.scene.c3b' as const, real: true, items: [
     { name: 'Blue Ridge Banjo Camp', place: 'Brevard, North Carolina', logo: '/img/camp-blueridge.png',
