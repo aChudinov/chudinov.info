@@ -10,7 +10,7 @@ body{color:#15171c;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;ove
 body.is-flipping{overflow:hidden;height:100vh}
 
 /* ---------- stage / persistent header / slider ---------- */
-:root{--topbar-h:58px}
+:root{--topbar-h:72px}
 html{scroll-padding-top:var(--topbar-h)}
 .stage{position:relative;min-height:100vh;display:flex;flex-direction:column}
 
@@ -93,7 +93,7 @@ html{scroll-padding-top:var(--topbar-h)}
 /* ---------- music face wrapper (outside .mface) ---------- */
 .face--music{background:transparent}
 /* music-side footer (mirrors the IT footer, in the warm world) */
-.face--music .mfoot{padding:clamp(2rem,4vw,3rem) clamp(1.5rem,5vw,4rem);border-top:1px solid rgba(20,18,16,.12)}
+.face--music .mfoot{padding:clamp(1.1rem,2.5vw,1.6rem) clamp(1.5rem,5vw,4rem);border-top:1px solid rgba(20,18,16,.12)}
 .face--music .mfoot-wrap{max-width:1180px;margin-inline:auto;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.76rem;color:#5c5343;letter-spacing:.03em}
 .mbar{
