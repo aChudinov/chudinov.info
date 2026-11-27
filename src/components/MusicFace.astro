@@ -50,10 +50,19 @@ const mf = {
 
   /* ---- the banjo instrument = the page menu ---- */
   /* desktop: instrument on the left, fact content on the right; mobile: instrument hero on top, content below */
-  .mface .mf-body{display:grid;gap:clamp(2rem,5vw,3rem);margin-top:clamp(2.2rem,5vw,3.2rem)}
+  .mface .mf-body{display:grid;gap:clamp(2rem,5vw,3rem)}
+  /* desktop: a LEFT BAR (tinted full-height rail) holds the heading + banjo menu; content on the right */
   @media(min-width:760px){
-    .mface .mf-body{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:clamp(2.5rem,5vw,4.5rem)}
-    .mface .mf-stage{margin-top:0}
+    .mface{padding:0}
+    .mface .mf-wrap{max-width:none}
+    .mface .mf-body{grid-template-columns:minmax(360px,34%) minmax(0,1fr);gap:0;align-items:stretch}
+    .mface .mf-menu{background:var(--mf-paper-2);border-right:1px solid var(--mf-paper-line);align-self:stretch}
+    .mface .mf-menu-inner{position:sticky;top:var(--topbar-h);height:calc(100dvh - var(--topbar-h));
+      display:flex;flex-direction:column;padding:clamp(1.8rem,3vw,3rem)}
+    .mface .mf-title{font-size:clamp(1.9rem,3.2vw,3rem)}
+    .mface .mf-menu-hint{margin:.5rem 0 1rem}
+    .mface .mf-instr{flex:1;min-height:0;height:auto;width:100%;aspect-ratio:auto;margin:0}
+    .mface .mf-stage{margin-top:0;padding:clamp(2rem,4vw,3.5rem) clamp(2rem,5vw,4rem)}
   }
   .mface .mf-menu-hint{font-family:var(--mf-mono);font-size:.78rem;color:var(--mf-on-paper-soft);margin:0 0 1.2rem}
 
@@ -240,14 +249,15 @@ const mf = {
     .mface .mf-neckgroup{transition:none}
     .mface .mf-fp{animation:none}
   }
+
   </style>
 
   <div class="mf-wrap">
-    <h2 class="mf-title">{t('music.title.main')}<span class="mf-amp">.</span></h2>
-
     <div class="mf-body">
-    <!-- BANJO INSTRUMENT MENU (left on desktop, hero on mobile) -->
+    <!-- LEFT BAR: heading + hint + banjo menu (desktop rail; mobile hero) -->
     <div class="mf-menu">
+      <div class="mf-menu-inner">
+      <h2 class="mf-title">{t('music.title.main')}<span class="mf-amp">.</span></h2>
       <p class="mf-menu-hint">{t('music.menuHint')}</p>
       <div class="mf-instr">
         <svg class="mf-instr-svg" viewBox="80 44 240 636" role="group"
@@ -258,6 +268,7 @@ const mf = {
             <g class="mf-g-tail"></g>
           </g>
         </svg>
+      </div>
       </div>
     </div>
 
