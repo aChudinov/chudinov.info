@@ -17,16 +17,14 @@ const mf = {
   captionRight: t('music.fact2.caption.right'),
 };
 
-// geeky-musical line icons for the scene cards / sub-pages (currentColor, 24x24)
+// Scene card / sub-page icons — Lucide (ISC license), rendered in currentColor.
+// users=bands, ticket=festivals, tent=camps, git-branch=projects (a nod to the IT side).
+const LU = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
 const ICON: Record<string, string> = {
-  // beamed eighth notes — an ensemble playing together
-  bands: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l9-2v12"/><ellipse cx="7" cy="18" rx="2.1" ry="1.6" fill="currentColor" stroke="none"/><ellipse cx="16" cy="16" rx="2.1" ry="1.6" fill="currentColor" stroke="none"/></svg>',
-  // a festival ticket with a little note punched in it
-  festivals: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H6a2 2 0 0 1-2-2 2 2 0 0 0 0-4 2 2 0 0 1 2-2Z"/><path d="M14.5 7.3v9.4" stroke-dasharray="1.5 2"/><path d="M8 14V9.6l2.4-.6"/><ellipse cx="7" cy="14.2" rx="1.15" ry=".95" fill="currentColor" stroke="none"/></svg>',
-  // a camp tent with a pennant flag + arched doorway (reads clearly, not a warning sign)
-  camps: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6 3.5 20h17L12 6Z"/><path d="M9.2 20c.4-3 1.6-4.6 2.8-4.6s2.4 1.6 2.8 4.6"/><path d="M12 6V3"/><path d="M12 3.1 15.2 4.1 12 5.1Z" fill="currentColor" stroke="none"/></svg>',
-  // a git branch — side projects branching off (ties to the IT side)
-  projects: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2.1"/><circle cx="7" cy="18" r="2.1"/><circle cx="17" cy="7" r="2.1"/><path d="M7 8.1v7.8"/><path d="M17 9.1c0 4.3-4 4.6-7.2 5.9"/></svg>',
+  bands: `<svg ${LU}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  festivals: `<svg ${LU}><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>`,
+  camps: `<svg ${LU}><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg>`,
+  projects: `<svg ${LU}><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>`,
 };
 
 // SAMPLE sub-page content — clearly-marked placeholders, to be replaced with real
