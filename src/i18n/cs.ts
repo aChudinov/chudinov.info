@@ -162,6 +162,8 @@ export const cs = {
   'music.scene.visit': 'web',
   'music.lh.intro': 'Otočil jsem banjo a začal znovu — brnkám levou, hmatám pravou. Pomaleji, opravdověji, a pořád je to hudba.',
   'music.lh.chord': 'F dur',
+  'music.lh.video.cap': 'přechod — z pravé ruky na levou',
+  'music.lh.video.play': 'Přehrát: jak se učím hrát znovu levou rukou (otevře přehrávač YouTube)',
   'music.fact2.fb.label': 'hmatník',
   'music.fact2.fb.hand.aria': 'Hrající ruka',
   'music.fact2.fb.right': 'Pravá',

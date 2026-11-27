@@ -161,6 +161,8 @@ export const en = {
   'music.scene.visit': 'visit',
   'music.lh.intro': 'So I turned the banjo over and started again — picking with the left hand, fretting with the right. Slower, truer, still the music.',
   'music.lh.chord': 'F major',
+  'music.lh.video.cap': 'the switch — right hand to left',
+  'music.lh.video.play': 'Play: relearning the banjo left-handed (opens a YouTube player)',
   'music.fact2.fb.label': 'fretboard',
   'music.fact2.fb.hand.aria': 'Playing hand',
   'music.fact2.fb.right': 'Right',

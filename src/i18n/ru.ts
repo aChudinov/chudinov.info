@@ -163,6 +163,8 @@ export const ru = {
   'music.scene.visit': 'сайт',
   'music.lh.intro': 'Я перевернул банджо и начал заново — защипываю левой, зажимаю правой. Медленнее, честнее, и всё ещё музыка.',
   'music.lh.chord': 'фа мажор',
+  'music.lh.video.cap': 'переход — с правой руки на левую',
+  'music.lh.video.play': 'Смотреть: как я заново учусь играть левой рукой (откроется проигрыватель YouTube)',
   'music.fact2.fb.label': 'накладка',
   'music.fact2.fb.hand.aria': 'Играющая рука',
   'music.fact2.fb.right': 'Правая',
