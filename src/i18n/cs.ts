@@ -176,7 +176,11 @@ export const cs = {
   'music.fact2.caption.right':
     '<b>Pravou rukou</b> — kde jsem začínal, před fokální dystonií. Přepni zpátky do teď.',
   'music.fact3.h': 'dystonie',
-  'music.dystonia.body': 'V roce 2024 mi fokální dystonie tiše sevřela pravou ruku na strunách — křeč, kterou množství cvičení nespraví.',
+  'music.dystonia.body': 'V roce 2024 se fokální dystonie dostala do mé hrající ruky — prostředníček se mi při hře začal stáčet do dlaně, a žádné množství cvičení to nespraví.',
+  'music.dystonia.fact': 'Není to sval, je to „mapa“: mozková motorická předloha ruky se rozostří — a jen pro tenhle jeden úkol. Ruka všechno ostatní zvládá, ale jakmile začnu brnkat, prst se složí. Potká to zhruba 1 ze 100 profesionálních hudebníků a pro mnohé to znamená konec nástroje.',
+  'music.dystonia.caption': 'pravá ruka · prostředníček · mimovolní flexe',
+  'music.dystonia.anno': 'mimovolně',
+  'music.dystonia.art.aria': 'Schéma pravé hrající ruky nad strunami banja; prostředníček se stáčí do dlaně, čárkovaná linie ukazuje, kam má dosáhnout.',
   'music.dystonia.link': 'jak jsem hrál dál → 5. struna',
   'music.fact4.h': 'levou rukou',
 

@@ -175,7 +175,11 @@ export const en = {
   'music.fact2.caption.right':
     '<b>Right-handed</b> — where I started, before focal dystonia. Flip it back to now.',
   'music.fact3.h': 'dystonia',
-  'music.dystonia.body': 'In 2024, focal dystonia quietly closed my right hand on the strings — a task-specific cramp that no amount of practice undoes.',
+  'music.dystonia.body': 'In 2024, focal dystonia reached my picking hand — the middle finger started curling into the palm the moment I played, and no amount of practice undoes it.',
+  'music.dystonia.fact': 'It isn’t the muscle, it’s the map: the brain’s motor plan for the hand blurs, and only for this one task. The hand does everything else fine — but the instant it picks, the finger folds. It finds about 1 in 100 professional musicians, and for many it ends the instrument.',
+  'music.dystonia.caption': 'right hand · middle finger · involuntary flexion',
+  'music.dystonia.anno': 'involuntary',
+  'music.dystonia.art.aria': 'Schematic of a right picking hand over banjo strings; the middle finger curls into the palm, a dashed outline marking where it should reach.',
   'music.dystonia.link': 'how I kept playing → the 5th string',
   'music.fact4.h': 'left-handed',
 
