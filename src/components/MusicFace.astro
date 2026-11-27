@@ -407,7 +407,8 @@ const SCENE: SceneCat[] = [
   /* dystonia link + left-handed intro */
   .mface .mf-dys-link{margin:1.2rem 0 0;font-family:var(--mf-mono);font-size:.82rem;color:var(--mf-accent-ink)}
   .mface .mf-lh-intro{margin:0 0 1.4rem;font-size:clamp(1.02rem,1.4vw,1.18rem);line-height:1.6;color:var(--mf-on-paper);max-width:54ch}
-  .mface .mf-lh-vid{max-width:520px;margin:0 0 clamp(1.4rem,3vw,2.2rem)}
+  .mface .mf-lh-text2{margin:clamp(1.6rem,3.5vw,2.4rem) 0 1.1rem;font-size:clamp(1rem,1.3vw,1.1rem);line-height:1.6;color:var(--mf-on-paper);max-width:54ch}
+  .mface .mf-lh-vid{max-width:520px;margin:0}
 
   /* fact: progress */
   .mface .mf-bar2{height:12px;background:var(--mf-paper-2);border:1px solid var(--mf-paper-line);border-radius:999px;overflow:hidden;max-width:440px}
@@ -670,15 +671,6 @@ const SCENE: SceneCat[] = [
       <div class="mf-fp" data-k="4" hidden>
         <p class="mf-fp-h">{t('music.fact4.h')}</p>
         <p class="mf-lh-intro">{t('music.lh.intro')}</p>
-        <figure class="mf-vid mf-lh-vid">
-          <div class="mf-vid-stage">
-            <button type="button" class="mf-yt" data-yt="sb8CjKzlQU0" aria-label={t('music.lh.video.play')}>
-              <img class="mf-yt-poster" src="/img/lh-video.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Right hand to left hand — relearning the banjo after focal dystonia." />
-              <span class="mf-play" aria-hidden="true"></span>
-            </button>
-          </div>
-          <figcaption class="mf-vid-cap">{t('music.lh.video.cap')}</figcaption>
-        </figure>
         <div class="mf-score">
           <div class="mf-panel">
             <div class="mf-fbhead">
@@ -732,6 +724,16 @@ const SCENE: SceneCat[] = [
             <p class="mf-fbcaption" set:html={t('music.fact2.caption.left')}></p>
           </div>
         </div>
+        <p class="mf-lh-text2">{t('music.lh.text2')}</p>
+        <figure class="mf-vid mf-lh-vid">
+          <div class="mf-vid-stage">
+            <button type="button" class="mf-yt" data-yt="sb8CjKzlQU0" aria-label={t('music.lh.video.play')}>
+              <img class="mf-yt-poster" src="/img/lh-video.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A year of relearning the banjo left-handed, from the first day." />
+              <span class="mf-play" aria-hidden="true"></span>
+            </button>
+          </div>
+          <figcaption class="mf-vid-cap">{t('music.lh.video.cap')}</figcaption>
+        </figure>
       </div>
 
       <!-- string 4 · dystonia (data-k=3) -->
