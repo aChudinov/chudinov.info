@@ -26,6 +26,13 @@ const ICON: Record<string, string> = {
   camps: `<svg ${LU}><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg>`,
   projects: `<svg ${LU}><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>`,
 };
+// media-type glyphs for the collapsible collaboration rows (verbatim Lucide: audio-lines / image / video, git-branch fallback)
+const ICON_MEDIA: Record<string, string> = {
+  audio: `<svg ${LU}><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>`,
+  photos: `<svg ${LU}><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`,
+  video: `<svg ${LU}><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>`,
+  branch: `<svg ${LU}><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg>`,
+};
 
 // Scene sub-page content. `real` pages hold true entries (camps); the rest are
 // clearly-marked SAMPLE placeholders to be replaced (and translated) later.
@@ -348,23 +355,48 @@ const SCENE: SceneCat[] = [
   .mface .mf-audio.is-playing .mf-audio-bar.on{animation:mf-eq .9s ease-in-out infinite;animation-delay:calc(var(--i,0)*-55ms)}
   @keyframes mf-eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
   @media(prefers-reduced-motion:reduce){.mface .mf-audio.is-playing .mf-audio-bar.on{animation:none}}
-  /* collapsible collaboration items: title + short desc; media/long text on open */
-  .mface .mf-collap{padding:0}
-  .mface .mf-collap-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;
+  /* collapsible collaboration items: icon badge + title + short desc; media/long text on open */
+  .mface .mf-collap{position:relative;overflow:hidden;padding:0;
+    transition:border-color .2s ease,transform .2s var(--mf-ease),box-shadow .25s ease}
+  .mface .mf-collap:hover{transform:translateY(-2px);border-color:var(--mf-accent);box-shadow:0 30px 52px -30px rgba(20,18,16,.55)}
+  /* left accent rail — grows on hover, full on open */
+  .mface .mf-collap::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--mf-accent);
+    transform:scaleX(0);transform-origin:left;opacity:.5;transition:transform .3s var(--mf-ease),opacity .3s ease}
+  .mface .mf-collap:hover::before{transform:scaleX(1)}
+  .mface .mf-collap.is-open::before{transform:scaleX(1);opacity:1}
+  .mface .mf-collap-head{display:flex;align-items:center;gap:.9rem;width:100%;
     appearance:none;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:1.05rem 1.15rem}
   .mface .mf-collap-head:focus-visible{outline:2.5px solid var(--mf-accent-ink);outline-offset:-3px;border-radius:10px}
-  .mface .mf-collap-tt{display:flex;flex-direction:column;gap:.3rem;min-width:0}
-  .mface .mf-collap-head .mf-entry-name{font-size:1rem}
+  .mface .mf-collap-ic{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:9px;
+    background:var(--mf-paper);border:1px solid var(--mf-paper-line);color:var(--mf-accent-ink);
+    transition:background .25s ease,color .25s ease,border-color .25s ease}
+  .mface .mf-collap-ic svg{width:22px;height:22px;display:block}
+  .mface .mf-collap:hover .mf-collap-ic{border-color:var(--mf-accent);color:var(--mf-accent)}
+  .mface .mf-collap.is-open .mf-collap-ic{background:var(--mf-ink);border-color:var(--mf-ink);color:var(--mf-on-ink)}
+  .mface .mf-collap-tt{flex:1 1 auto;display:flex;flex-direction:column;gap:.25rem;min-width:0}
+  .mface .mf-collap-head .mf-entry-name{font-size:1.05rem}
   .mface .mf-collap-desc{color:var(--mf-on-paper-soft);font-size:.9rem;line-height:1.5}
-  .mface .mf-collap-chev{flex:none;color:var(--mf-accent-ink);display:grid;place-items:center;transition:transform .3s var(--mf-ease)}
-  .mface .mf-collap-chev svg{width:20px;height:20px;display:block}
+  .mface .mf-collap-meta{flex:none;font-family:var(--mf-mono);font-size:.74rem;color:var(--mf-on-paper-soft);font-variant-numeric:tabular-nums}
+  .mface .mf-collap-chev{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--mf-accent-ink);
+    transition:transform .3s var(--mf-ease),background .2s ease,color .2s ease}
+  .mface .mf-collap-chev svg{width:19px;height:19px;display:block}
+  .mface .mf-collap:hover .mf-collap-chev{background:var(--mf-paper)}
   .mface .mf-collap.is-open .mf-collap-chev{transform:rotate(180deg)}
   .mface .mf-collap-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--mf-ease)}
   .mface .mf-collap.is-open .mf-collap-panel{grid-template-rows:1fr}
-  .mface .mf-collap-inner{overflow:hidden;min-height:0;padding:0 1.15rem}
-  .mface .mf-collap.is-open .mf-collap-inner{padding-bottom:1.15rem}
+  .mface .mf-collap-inner{overflow:hidden;min-height:0;padding:0 1.15rem 0 calc(1.15rem + 42px + .9rem)}
+  .mface .mf-collap.is-open .mf-collap-inner{padding-bottom:1.3rem}
   .mface .mf-collap-body{margin:0;color:var(--mf-on-paper);line-height:1.6;max-width:60ch}
-  @media(prefers-reduced-motion:reduce){.mface .mf-collap-panel{transition:none}}
+  /* staggered reveal of the opened content */
+  .mface .mf-collap-inner > *{opacity:0;transform:translateY(8px);transition:opacity .35s var(--mf-ease),transform .35s var(--mf-ease)}
+  .mface .mf-collap.is-open .mf-collap-inner > :nth-child(1){opacity:1;transform:none;transition-delay:.1s}
+  .mface .mf-collap.is-open .mf-collap-inner > :nth-child(2){opacity:1;transform:none;transition-delay:.17s}
+  .mface .mf-collap.is-open .mf-collap-inner > :nth-child(3){opacity:1;transform:none;transition-delay:.24s}
+  @media(prefers-reduced-motion:reduce){
+    .mface .mf-collap,.mface .mf-collap::before,.mface .mf-collap-panel,.mface .mf-collap-inner > *{transition:none}
+    .mface .mf-collap:hover{transform:none}
+    .mface .mf-collap-inner > *{opacity:1;transform:none}
+  }
   .mface .mf-entry-top{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
   .mface .mf-entry-name{margin:0;font-size:1rem;font-weight:650;color:var(--mf-on-paper);line-height:1.3}
   .mface .mf-entry-year{flex:none;font-family:var(--mf-mono);font-size:.72rem;color:var(--mf-accent-ink)}
@@ -561,10 +593,12 @@ const SCENE: SceneCat[] = [
                     <div class="mf-entry-main">
                       {collap ? (
                         <button type="button" class="mf-collap-head" aria-expanded="false">
+                          <span class="mf-collap-ic" aria-hidden="true" set:html={ICON_MEDIA[it.media?.kind ?? 'branch'] ?? ICON_MEDIA.branch} />
                           <span class="mf-collap-tt">
                             <span class="mf-entry-name">{it.name}</span>
                             <span class="mf-collap-desc">{it.txt}</span>
                           </span>
+                          {it.media?.kind === 'photos' && it.media.images && <span class="mf-collap-meta" aria-hidden="true">×{it.media.images.length}</span>}
                           <span class="mf-collap-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
                         </button>
                       ) : (
