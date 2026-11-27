@@ -55,14 +55,15 @@ const mf = {
   @media(min-width:760px){
     .mface{padding:0}
     .mface .mf-wrap{max-width:none}
-    .mface .mf-body{grid-template-columns:minmax(360px,34%) minmax(0,1fr);gap:0;align-items:stretch}
-    .mface .mf-menu{background:var(--mf-paper-2);border-right:1px solid var(--mf-paper-line);align-self:stretch}
+    .mface .mf-body{grid-template-columns:minmax(360px,34%) minmax(0,1fr);grid-template-rows:1fr auto;gap:0;align-items:stretch;min-height:calc(100dvh - var(--topbar-h))}
+    .mface .mf-menu{background:var(--mf-paper-2);border-right:1px solid var(--mf-paper-line);align-self:stretch;grid-column:1;grid-row:1 / 3}
     .mface .mf-menu-inner{position:sticky;top:var(--topbar-h);height:calc(100dvh - var(--topbar-h));
       display:flex;flex-direction:column;padding:clamp(1.8rem,3vw,3rem)}
     .mface .mf-title{font-size:clamp(1.9rem,3.2vw,3rem)}
     .mface .mf-menu-hint{margin:.5rem 0 1rem}
     .mface .mf-instr{flex:1;min-height:0;height:auto;width:100%;aspect-ratio:auto;margin:0}
-    .mface .mf-stage{margin-top:0;padding:clamp(2rem,4vw,3.5rem) clamp(2rem,5vw,4rem)}
+    .mface .mf-stage{margin-top:0;padding:clamp(2rem,4vw,3.5rem) clamp(2rem,5vw,4rem);grid-column:2;grid-row:1}
+    .mface .mfoot{grid-column:2;grid-row:2;padding-inline:clamp(2rem,5vw,4rem)}
   }
   .mface .mf-menu-hint{font-family:var(--mf-mono);font-size:.78rem;color:var(--mf-on-paper-soft);margin:0 0 1.2rem}
 
@@ -415,9 +416,7 @@ const mf = {
         </div>
       </div>
     </div>
-    </div><!-- /mf-body -->
-
-    <!-- mobile only: "da capo" — the sheet-music instruction to return to the top -->
+    <!-- mobile only: "da capo" — back to top (sits in the right-column flow) -->
     <button type="button" class="mf-dacapo" aria-label={t('music.dacapo.aria')}>
       <svg class="mf-dc-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -426,6 +425,14 @@ const mf = {
       </svg>
       <span class="mf-dc-text"><span class="mf-dc-main">{t('music.dacapo.main')}</span><span class="mf-dc-sub">{t('music.dacapo.sub')}</span></span>
     </button>
+    <!-- music footer — desktop: only under the right content column; mobile: full width -->
+    <footer class="mfoot">
+      <div class="mfoot-wrap">
+        <span>{t('footer.site')}</span>
+        <span>{t('footer.music')}</span>
+      </div>
+    </footer>
+    </div><!-- /mf-body -->
   </div>
 
   <script is:inline define:vars={{ mf }}>
@@ -666,11 +673,5 @@ const mf = {
   })();
   </script>
 </section>
-  <footer class="mfoot">
-    <div class="mfoot-wrap">
-      <span>{t('footer.site')}</span>
-      <span>{t('footer.music')}</span>
-    </div>
-  </footer>
 </div>
 <!-- end music face -->
