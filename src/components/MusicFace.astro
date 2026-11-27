@@ -16,6 +16,43 @@ const mf = {
   captionLeft: t('music.fact2.caption.left'),
   captionRight: t('music.fact2.caption.right'),
 };
+
+// geeky-musical line icons for the scene cards / sub-pages (currentColor, 24x24)
+const ICON: Record<string, string> = {
+  // beamed eighth notes — an ensemble playing together
+  bands: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l9-2v12"/><ellipse cx="7" cy="18" rx="2.1" ry="1.6" fill="currentColor" stroke="none"/><ellipse cx="16" cy="16" rx="2.1" ry="1.6" fill="currentColor" stroke="none"/></svg>',
+  // a festival ticket with a little note punched in it
+  festivals: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H6a2 2 0 0 1-2-2 2 2 0 0 0 0-4 2 2 0 0 1 2-2Z"/><path d="M14.5 7.3v9.4" stroke-dasharray="1.5 2"/><path d="M8 14V9.6l2.4-.6"/><ellipse cx="7" cy="14.2" rx="1.15" ry=".95" fill="currentColor" stroke="none"/></svg>',
+  // a camp tent with a pennant flag + arched doorway (reads clearly, not a warning sign)
+  camps: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6 3.5 20h17L12 6Z"/><path d="M9.2 20c.4-3 1.6-4.6 2.8-4.6s2.4 1.6 2.8 4.6"/><path d="M12 6V3"/><path d="M12 3.1 15.2 4.1 12 5.1Z" fill="currentColor" stroke="none"/></svg>',
+  // a git branch — side projects branching off (ties to the IT side)
+  projects: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2.1"/><circle cx="7" cy="18" r="2.1"/><circle cx="17" cy="7" r="2.1"/><path d="M7 8.1v7.8"/><path d="M17 9.1c0 4.3-4 4.6-7.2 5.9"/></svg>',
+};
+
+// SAMPLE sub-page content — clearly-marked placeholders, to be replaced with real
+// entries later (and translated then). Names/years are illustrative only.
+const SCENE = [
+  { id: 'bands', tagKey: 'music.scene.c1t' as const, bodyKey: 'music.scene.c1b' as const, items: [
+    { name: 'Mountain Line', year: '2016–19', role: 'banjo · lead breaks', txt: 'A four-piece bluegrass band — club nights and regional festivals.' },
+    { name: 'The Ferry Jam', year: '2019–22', role: 'banjo · harmony', txt: 'A loose pickup band for the summer river sessions.' },
+    { name: 'Hollow Road', year: '2021–', role: 'banjo', txt: 'Current trio — traditional sets with a modern edge.' },
+  ] },
+  { id: 'festivals', tagKey: 'music.scene.c2t' as const, bodyKey: 'music.scene.c2b' as const, items: [
+    { name: 'Spring Bluegrass Weekend', year: '2017 · 18 · 19', role: 'main stage · jams', txt: 'Three summers on the bill, from first sets to 2am picking.' },
+    { name: 'Riverside Pickin’', year: '2018–21', role: 'open-air stage', txt: 'The outdoor stage by the water — rain or shine.' },
+    { name: 'Winter Strings', year: '2022', role: 'workshop', txt: 'An indoor festival with a banjo workshop track.' },
+  ] },
+  { id: 'camps', tagKey: 'music.scene.c3t' as const, bodyKey: 'music.scene.c3b' as const, items: [
+    { name: 'Banjo Camp', year: 'summer 2018', role: 'rolls · timing', txt: 'A week of rolls, timing and theory with full-time pickers.' },
+    { name: 'Jam Camp', year: '2019 · 2021', role: 'slow → fast jams', txt: 'From slow jams to full-speed breakdowns.' },
+    { name: 'Workshop Weekend', year: '2020', role: 'tone · drive', txt: 'Right-hand tone and drive, two days straight.' },
+  ] },
+  { id: 'projects', tagKey: 'music.scene.c4t' as const, bodyKey: 'music.scene.c4b' as const, items: [
+    { name: 'Home recordings', year: 'ongoing', role: 'tracking', txt: 'Arranging and recording banjo tunes at home.' },
+    { name: 'Tab archive', year: '2020–', role: 'writing', txt: 'Writing out the breaks I work up, tune by tune.' },
+    { name: 'Left-handed relearn', year: '2024–', role: 'documenting', txt: 'Logging the switch to left-handed, string by string.' },
+  ] },
+];
 ---
 
 <div class="face face--music is-hidden" data-face="music" inert>
@@ -189,11 +226,51 @@ const mf = {
   /* the scene: memory-box card grid */
   .mface .mf-mem{display:grid;gap:.9rem;margin:1.5rem 0 0}
   @media(min-width:560px){.mface .mf-mem{grid-template-columns:1fr 1fr}}
-  .mface .mf-mem-card{padding:1.1rem 1.2rem;background:var(--mf-paper-2);border:1px solid var(--mf-paper-line);border-radius:10px;transition:border-color .2s ease,transform .2s var(--mf-ease)}
-  .mface .mf-mem-card:hover{border-color:var(--mf-accent);transform:translateY(-2px)}
-  .mface .mf-mem-tag{margin:0;font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mf-accent-ink)}
-  .mface .mf-mem-txt{margin:.35rem 0 0;color:var(--mf-on-paper-soft);font-size:.95rem;line-height:1.5}
+  /* scene cards — now buttons that open a sub-page; shadow matches the fretboard panel */
+  .mface .mf-mem-card{display:flex;align-items:center;gap:1rem;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;
+    padding:1.05rem 1.15rem;background:var(--mf-paper-2);border:1px solid var(--mf-paper-line);border-radius:10px;
+    box-shadow:0 24px 44px -32px rgba(20,18,16,.5);transition:border-color .2s ease,transform .2s var(--mf-ease),box-shadow .25s ease}
+  .mface .mf-mem-card:hover{border-color:var(--mf-accent);transform:translateY(-2px);box-shadow:0 30px 52px -30px rgba(20,18,16,.55)}
+  .mface .mf-mem-card:focus-visible{outline:2.5px solid var(--mf-accent-ink);outline-offset:3px}
+  .mface .mf-mem-ic{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:9px;
+    background:var(--mf-paper);border:1px solid var(--mf-paper-line);color:var(--mf-accent-ink);transition:color .2s ease,border-color .2s ease}
+  .mface .mf-mem-ic svg{width:23px;height:23px;display:block}
+  .mface .mf-mem-card:hover .mf-mem-ic{color:var(--mf-accent);border-color:var(--mf-accent)}
+  .mface .mf-mem-body{flex:1 1 auto;min-width:0}
+  .mface .mf-mem-tag{display:block;margin:0;font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mf-accent-ink)}
+  .mface .mf-mem-txt{display:block;margin:.3rem 0 0;color:var(--mf-on-paper-soft);font-size:.9rem;line-height:1.45}
+  .mface .mf-mem-go{flex:none;font-size:1.15rem;line-height:1;color:var(--mf-on-paper-soft);transition:transform .2s var(--mf-ease),color .2s ease}
+  .mface .mf-mem-card:hover .mf-mem-go{transform:translateX(3px);color:var(--mf-accent-ink)}
   .mface .mf-soon{margin:1.1rem 0 0;font-family:var(--mf-mono);font-size:.76rem;color:var(--mf-on-paper-soft)}
+  /* scene sub-pages */
+  .mface .mf-scene:not([hidden]){animation:mf-fade .32s var(--mf-ease)}
+  .mface .mf-back{display:inline-flex;align-items:center;gap:.45rem;appearance:none;cursor:pointer;
+    border:1px solid var(--mf-paper-line);background:var(--mf-paper-2);color:var(--mf-on-paper);
+    font-family:var(--mf-mono);font-size:.74rem;letter-spacing:.04em;padding:.45rem .9rem;border-radius:999px;margin-bottom:1.4rem;
+    transition:border-color .2s ease,color .2s ease}
+  .mface .mf-back span{display:inline-block;transition:transform .2s var(--mf-ease)}
+  .mface .mf-back:hover{border-color:var(--mf-accent);color:var(--mf-accent-ink)}
+  .mface .mf-back:hover span{transform:translateX(-3px)}
+  .mface .mf-back:focus-visible{outline:2.5px solid var(--mf-accent-ink);outline-offset:3px}
+  .mface .mf-sub-head{display:flex;align-items:center;gap:.95rem}
+  .mface .mf-sub-head .mf-fp-h{margin:0}
+  .mface .mf-sub-ic{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:11px;
+    background:var(--mf-paper-2);border:1px solid var(--mf-paper-line);color:var(--mf-accent-ink);box-shadow:0 24px 44px -32px rgba(20,18,16,.5)}
+  .mface .mf-sub-ic svg{width:25px;height:25px;display:block}
+  .mface .mf-sub-lede{margin:.2rem 0 0;color:var(--mf-on-paper-soft);font-size:.95rem;line-height:1.5}
+  .mface .mf-sample{display:inline-flex;align-items:center;gap:.5rem;margin:1.2rem 0 0;
+    font-family:var(--mf-mono);font-size:.7rem;letter-spacing:.05em;color:var(--mf-on-paper-soft)}
+  .mface .mf-sample::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mf-accent);opacity:.75}
+  .mface .mf-entries{display:grid;gap:.9rem;margin:.9rem 0 0}
+  @media(min-width:560px){.mface .mf-entries{grid-template-columns:1fr 1fr}}
+  .mface .mf-entry{padding:1rem 1.1rem;background:var(--mf-paper-2);border:1px solid var(--mf-paper-line);border-radius:10px;
+    box-shadow:0 24px 44px -32px rgba(20,18,16,.5)}
+  .mface .mf-entry-top{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
+  .mface .mf-entry-name{margin:0;font-size:1rem;font-weight:650;color:var(--mf-on-paper);line-height:1.3}
+  .mface .mf-entry-year{flex:none;font-family:var(--mf-mono);font-size:.72rem;color:var(--mf-accent-ink)}
+  .mface .mf-entry-role{margin:.35rem 0 0;font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.03em;color:var(--mf-on-paper-soft)}
+  .mface .mf-entry-txt{margin:.5rem 0 0;color:var(--mf-on-paper-soft);font-size:.9rem;line-height:1.5}
+  @media(prefers-reduced-motion:reduce){.mface .mf-scene:not([hidden]){animation:none}}
 
   /* dystonia link + left-handed intro */
   .mface .mf-dys-link{margin:1.2rem 0 0;font-family:var(--mf-mono);font-size:.82rem;color:var(--mf-accent-ink)}
@@ -343,17 +420,50 @@ const mf = {
         </ol>
       </div>
 
-      <!-- string 2 · the scene / memory box (data-k=1) -->
+      <!-- string 2 · the scene / memory box (data-k=1) — a list of cards that each
+           open an in-panel sub-page (data-sv) with a back button -->
       <div class="mf-fp" data-k="1" hidden>
-        <p class="mf-fp-h">{t('music.fact1.h')}</p>
-        <p class="mf-ptext">{t('music.scene.body')}</p>
-        <div class="mf-mem">
-          <div class="mf-mem-card"><p class="mf-mem-tag">{t('music.scene.c1t')}</p><p class="mf-mem-txt">{t('music.scene.c1b')}</p></div>
-          <div class="mf-mem-card"><p class="mf-mem-tag">{t('music.scene.c2t')}</p><p class="mf-mem-txt">{t('music.scene.c2b')}</p></div>
-          <div class="mf-mem-card"><p class="mf-mem-tag">{t('music.scene.c3t')}</p><p class="mf-mem-txt">{t('music.scene.c3b')}</p></div>
-          <div class="mf-mem-card"><p class="mf-mem-tag">{t('music.scene.c4t')}</p><p class="mf-mem-txt">{t('music.scene.c4b')}</p></div>
+        <div class="mf-scene" data-sv="list">
+          <p class="mf-fp-h">{t('music.fact1.h')}</p>
+          <p class="mf-ptext">{t('music.scene.body')}</p>
+          <div class="mf-mem">
+            {SCENE.map((s) => (
+              <button type="button" class="mf-mem-card" data-sub={s.id} aria-label={`${t(s.tagKey)} — ${t(s.bodyKey)}`}>
+                <span class="mf-mem-ic" aria-hidden="true" set:html={ICON[s.id]} />
+                <span class="mf-mem-body">
+                  <span class="mf-mem-tag">{t(s.tagKey)}</span>
+                  <span class="mf-mem-txt">{t(s.bodyKey)}</span>
+                </span>
+                <span class="mf-mem-go" aria-hidden="true">→</span>
+              </button>
+            ))}
+          </div>
         </div>
-        <p class="mf-soon">{t('music.scene.soon')}</p>
+        {SCENE.map((s) => (
+          <div class="mf-scene mf-sub" data-sv={s.id} hidden>
+            <button type="button" class="mf-back" data-back><span aria-hidden="true">←</span> {t('music.scene.back')}</button>
+            <div class="mf-sub-head">
+              <span class="mf-sub-ic" aria-hidden="true" set:html={ICON[s.id]} />
+              <div>
+                <p class="mf-fp-h">{t(s.tagKey)}</p>
+                <p class="mf-sub-lede">{t(s.bodyKey)}</p>
+              </div>
+            </div>
+            <p class="mf-sample">{t('music.scene.sample')}</p>
+            <div class="mf-entries">
+              {s.items.map((it) => (
+                <article class="mf-entry">
+                  <div class="mf-entry-top">
+                    <h4 class="mf-entry-name">{it.name}</h4>
+                    <span class="mf-entry-year">{it.year}</span>
+                  </div>
+                  <p class="mf-entry-role">{it.role}</p>
+                  <p class="mf-entry-txt">{it.txt}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
 
       <!-- string 5 · left-handed journey (data-k=4) — the tab + fretboard live here now.
@@ -473,8 +583,31 @@ const mf = {
         var on = p.getAttribute('data-k') === k;
         p.hidden = !on;
         p.classList.toggle('is-on', on);
+        if (on) resetSub(p); // always (re)open a panel on its list view
       });
     }
+    // scene sub-pages: cards open an in-panel detail view; back returns to the list
+    function resetSub(p){
+      var subs = p.querySelectorAll('[data-sv]');
+      for (var i = 0; i < subs.length; i++){ subs[i].hidden = subs[i].getAttribute('data-sv') !== 'list'; }
+    }
+    var lastCard = null;
+    root.addEventListener('click', function(e){
+      var open = e.target.closest ? e.target.closest('[data-sub]') : null;
+      var back = e.target.closest ? e.target.closest('[data-back]') : null;
+      if (open){
+        var panel = open.closest('.mf-fp'), id = open.getAttribute('data-sub');
+        var subs = panel.querySelectorAll('[data-sv]');
+        for (var i = 0; i < subs.length; i++){ subs[i].hidden = subs[i].getAttribute('data-sv') !== id; }
+        lastCard = open;
+        var bk = panel.querySelector('[data-sv="' + id + '"] .mf-back');
+        if (bk) bk.focus();
+        if (mqMobile.matches && stage){ try { stage.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }); } catch(e2){} }
+      } else if (back){
+        resetSub(back.closest('.mf-fp'));
+        if (lastCard){ lastCard.focus(); lastCard = null; }
+      }
+    });
 
     // ---- the banjo instrument = menu; each string plucks (bows) and selects its fact ----
     // Assembly ported verbatim from the tuned source (banjo-strings.html); slider

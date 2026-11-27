@@ -156,6 +156,8 @@ export const en = {
   'music.scene.c4t': 'projects',
   'music.scene.c4b': 'side projects and collaborations',
   'music.scene.soon': 'full entries coming soon',
+  'music.scene.back': 'the scene',
+  'music.scene.sample': 'sample — real entries coming',
   'music.lh.intro': 'So I turned the banjo over and started again — picking with the left hand, fretting with the right. Slower, truer, still the music.',
   'music.lh.chord': 'F major',
   'music.fact2.fb.label': 'fretboard',
