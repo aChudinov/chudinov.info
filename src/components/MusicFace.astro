@@ -228,11 +228,17 @@ const mf = {
   .mface .mf-tab .mf-slab{fill:var(--mf-paper-2)}
   .mface .mf-tab .mf-clef{font-family:var(--mf-mono);font-size:13px;font-weight:700;fill:var(--mf-accent-ink);letter-spacing:1px}
   .mface .mf-tab .mf-sname{font-family:var(--mf-mono);font-size:12px;fill:var(--mf-on-paper-soft)}
-  .mface .mf-fbhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
-  .mface .mf-seg{display:inline-flex;border:1.5px solid var(--mf-on-paper);border-radius:4px;overflow:hidden;font-family:var(--mf-mono);font-size:.8rem}
-  .mface .mf-seg button{appearance:none;border:0;background:transparent;color:var(--mf-on-paper);padding:.5rem .95rem;cursor:pointer;font:inherit;letter-spacing:.02em}
-  .mface .mf-seg button[aria-pressed="true"]{background:var(--mf-ink);color:var(--mf-on-ink)}
-  .mface .mf-seg button+button{border-left:1.5px solid var(--mf-on-paper)}
+  .mface .mf-fbhead{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+  /* a little ♪ flits up from the toggle each time you switch hands */
+  .mface .mf-note-pop{position:absolute;top:-4px;transform:translateX(-50%);pointer-events:none;color:var(--mf-accent-ink);font-size:1.05rem;z-index:3}
+  @keyframes mf-notepop{0%{opacity:0;transform:translate(-50%,4px) scale(.5) rotate(-10deg)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-32px) scale(1.15) rotate(10deg)}}
+  /* hand toggle: a springy sliding pill (the dark marker overshoots into place) */
+  .mface .mf-seg{position:relative;display:inline-flex;border:1.5px solid var(--mf-on-paper);border-radius:7px;overflow:hidden;font-family:var(--mf-mono);font-size:.8rem;isolation:isolate}
+  .mface .mf-seg-slide{position:absolute;top:0;bottom:0;left:0;width:50%;z-index:0;background:var(--mf-ink);box-shadow:0 2px 10px -4px rgba(20,18,16,.6);transition:transform .5s cubic-bezier(.34,1.75,.5,1)}
+  .mface .mf-seg[data-hand="left"] .mf-seg-slide{transform:translateX(100%)}
+  .mface .mf-seg button{position:relative;z-index:1;appearance:none;border:0;background:transparent;color:var(--mf-on-paper);padding:.52rem 1.1rem;cursor:pointer;font:inherit;letter-spacing:.05em;transition:color .35s ease}
+  .mface .mf-seg button[aria-pressed="true"]{color:var(--mf-on-ink)}
+  @media(prefers-reduced-motion:reduce){.mface .mf-seg-slide{transition:none}}
   .mface .mf-neck{stroke:none;fill:var(--mf-paper)}
   .mface .mf-fretline{stroke:var(--mf-on-paper-soft);stroke-width:1.4}
   .mface .mf-nut{fill:var(--mf-on-paper)}
@@ -248,6 +254,9 @@ const mf = {
   .mface .mf-peg{fill:var(--mf-accent-ink)}
   .mface .mf-neckgroup{transform-box:view-box;transform-origin:center;transition:transform .6s var(--mf-ease)}
   .mface .mf-fret.mf-left .mf-neckgroup{transform:scaleX(-1)}
+  /* string-note letters sit by the nut; when flipped they move to the right so they don't overlap the neck */
+  .mface .mf-fnames{transition:transform .6s var(--mf-ease)}
+  .mface .mf-fret.mf-left .mf-fnames{transform:translateX(600px)}
   .mface .mf-fbcaption{font-family:var(--mf-mono);font-size:.78rem;color:var(--mf-on-paper-soft);margin-top:.9rem}
   .mface .mf-fbcaption b{color:var(--mf-accent-deep);font-weight:500}
   .mface .mf-fname-side{font-family:var(--mf-mono);font-size:12px;fill:var(--mf-on-paper-soft)}
@@ -349,7 +358,8 @@ const mf = {
           <div class="mf-panel">
             <div class="mf-fbhead">
               <span class="mf-bar" style="margin:0;justify-content:flex-start"><span class="mf-pl">{t('music.fact2.fb.label')}</span><span class="mf-pt">{t('music.lh.chord')}</span></span>
-              <div class="mf-seg" role="group" aria-label={t('music.fact2.fb.hand.aria')}>
+              <div class="mf-seg" data-hand="left" role="group" aria-label={t('music.fact2.fb.hand.aria')}>
+                <span class="mf-seg-slide" aria-hidden="true"></span>
                 <button type="button" class="mf-hand-right" aria-pressed="false">{t('music.fact2.fb.right')}</button>
                 <button type="button" class="mf-hand-left" aria-pressed="true">{t('music.fact2.fb.left')}</button>
               </div>
@@ -386,7 +396,7 @@ const mf = {
                 <text class="mf-fingnum" x="198" y="126" dy="0.34em">2</text>
                 <text class="mf-fingnum" x="277" y="162" dy="0.34em">3</text>
               </g>
-              <g aria-hidden="true">
+              <g class="mf-fnames" aria-hidden="true">
                 <text class="mf-fname-side" x="40" y="58"  text-anchor="middle">D</text>
                 <text class="mf-fname-side" x="40" y="94"  text-anchor="middle">B</text>
                 <text class="mf-fname-side" x="40" y="130" text-anchor="middle">G</text>
@@ -668,12 +678,31 @@ const mf = {
     var bR = root.querySelector('.mf-hand-right');
     var bL = root.querySelector('.mf-hand-left');
     var cap = root.querySelector('.mf-fbcaption');
+    var seg = root.querySelector('.mf-seg');
     if (!fb || !bR || !bL || !cap) return;
     function setHand(left){
       fb.classList.toggle('mf-left', left);
+      if (seg) seg.dataset.hand = left ? 'left' : 'right';
       bL.setAttribute('aria-pressed', String(left));
       bR.setAttribute('aria-pressed', String(!left));
       cap.innerHTML = left ? mf.captionLeft : mf.captionRight;
+      if (!REDUCE && cap.animate) {
+        cap.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
+      }
+      noteBurst();
+    }
+    // a ♪ floats up from the toggle on each switch (skipped for reduced-motion)
+    var NOTES = ['♪', '♫', '♩'];
+    function noteBurst(){
+      if (REDUCE || !seg || !seg.parentElement) return;
+      var head = seg.parentElement, n = document.createElement('span');
+      n.className = 'mf-note-pop';
+      n.textContent = NOTES[(setHand._i = (setHand._i || 0) + 1) % NOTES.length];
+      n.style.left = (seg.offsetLeft + seg.offsetWidth / 2) + 'px';
+      n.style.animation = 'mf-notepop .75s cubic-bezier(.16,1,.3,1) forwards';
+      head.appendChild(n);
+      n.addEventListener('animationend', function(){ n.remove(); });
     }
     bR.addEventListener('click', function(){ setHand(false); });
     bL.addEventListener('click', function(){ setHand(true); });
