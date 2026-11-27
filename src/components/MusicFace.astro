@@ -27,9 +27,11 @@ const ICON: Record<string, string> = {
   projects: `<svg ${LU}><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>`,
 };
 
-// SAMPLE sub-page content — clearly-marked placeholders, to be replaced with real
-// entries later (and translated then). Names/years are illustrative only.
-const SCENE = [
+// Scene sub-page content. `real` pages hold true entries (camps); the rest are
+// clearly-marked SAMPLE placeholders to be replaced (and translated) later.
+interface SceneItem { name: string; year?: string; role?: string; place?: string; txt: string; href?: string }
+interface SceneCat { id: string; tagKey: any; bodyKey: any; real?: boolean; items: SceneItem[] }
+const SCENE: SceneCat[] = [
   { id: 'bands', tagKey: 'music.scene.c1t' as const, bodyKey: 'music.scene.c1b' as const, items: [
     { name: 'Mountain Line', year: '2016–19', role: 'banjo · lead breaks', txt: 'A four-piece bluegrass band — club nights and regional festivals.' },
     { name: 'The Ferry Jam', year: '2019–22', role: 'banjo · harmony', txt: 'A loose pickup band for the summer river sessions.' },
@@ -40,10 +42,9 @@ const SCENE = [
     { name: 'Riverside Pickin’', year: '2018–21', role: 'open-air stage', txt: 'The outdoor stage by the water — rain or shine.' },
     { name: 'Winter Strings', year: '2022', role: 'workshop', txt: 'An indoor festival with a banjo workshop track.' },
   ] },
-  { id: 'camps', tagKey: 'music.scene.c3t' as const, bodyKey: 'music.scene.c3b' as const, items: [
-    { name: 'Banjo Camp', year: 'summer 2018', role: 'rolls · timing', txt: 'A week of rolls, timing and theory with full-time pickers.' },
-    { name: 'Jam Camp', year: '2019 · 2021', role: 'slow → fast jams', txt: 'From slow jams to full-speed breakdowns.' },
-    { name: 'Workshop Weekend', year: '2020', role: 'tone · drive', txt: 'Right-hand tone and drive, two days straight.' },
+  { id: 'camps', tagKey: 'music.scene.c3t' as const, bodyKey: 'music.scene.c3b' as const, real: true, items: [
+    { name: 'MinierAcustica', place: 'Urbino, Italy', txt: 'A week of folk, bluegrass, old-time and jazz — classes and late jams at an old mine in the hills.', href: 'https://minieracustica.eu' },
+    { name: 'Blue Ridge Banjo Camp', place: 'Brevard, North Carolina', txt: 'Banjo all day at the Brevard Music Center, deep in the Blue Ridge mountains.', href: 'https://www.blueridgebanjocamp.com' },
   ] },
   { id: 'projects', tagKey: 'music.scene.c4t' as const, bodyKey: 'music.scene.c4b' as const, items: [
     { name: 'Home recordings', year: 'ongoing', role: 'tracking', txt: 'Arranging and recording banjo tunes at home.' },
@@ -261,8 +262,16 @@ const SCENE = [
   .mface .mf-sample::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mf-accent);opacity:.75}
   .mface .mf-entries{display:grid;gap:.9rem;margin:.9rem 0 0}
   @media(min-width:560px){.mface .mf-entries{grid-template-columns:1fr 1fr}}
-  .mface .mf-entry{padding:1rem 1.1rem;background:var(--mf-paper-2);border:1px solid var(--mf-paper-line);border-radius:10px;
+  .mface .mf-entry{display:block;padding:1rem 1.1rem;background:var(--mf-paper-2);border:1px solid var(--mf-paper-line);border-radius:10px;
     box-shadow:0 24px 44px -32px rgba(20,18,16,.5)}
+  /* entries that link out (e.g. camps) behave like cards */
+  .mface a.mf-entry{color:inherit;text-decoration:none;cursor:pointer;transition:border-color .2s ease,transform .2s var(--mf-ease),box-shadow .25s ease}
+  .mface a.mf-entry:hover{border-color:var(--mf-accent);transform:translateY(-2px);box-shadow:0 30px 52px -30px rgba(20,18,16,.55)}
+  .mface a.mf-entry:focus-visible{outline:2.5px solid var(--mf-accent-ink);outline-offset:3px}
+  .mface .mf-entry-go{display:inline-flex;align-items:center;gap:.35rem;margin-top:.75rem;
+    font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mf-accent-ink)}
+  .mface .mf-entry-ext{display:inline-block;transition:transform .2s var(--mf-ease)}
+  .mface a.mf-entry:hover .mf-entry-ext{transform:translate(2px,-2px)}
   .mface .mf-entry-top{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
   .mface .mf-entry-name{margin:0;font-size:1rem;font-weight:650;color:var(--mf-on-paper);line-height:1.3}
   .mface .mf-entry-year{flex:none;font-family:var(--mf-mono);font-size:.72rem;color:var(--mf-accent-ink)}
@@ -447,18 +456,23 @@ const SCENE = [
                 <p class="mf-sub-lede">{t(s.bodyKey)}</p>
               </div>
             </div>
-            <p class="mf-sample">{t('music.scene.sample')}</p>
+            {!s.real && <p class="mf-sample">{t('music.scene.sample')}</p>}
             <div class="mf-entries">
-              {s.items.map((it) => (
-                <article class="mf-entry">
-                  <div class="mf-entry-top">
-                    <h4 class="mf-entry-name">{it.name}</h4>
-                    <span class="mf-entry-year">{it.year}</span>
-                  </div>
-                  <p class="mf-entry-role">{it.role}</p>
-                  <p class="mf-entry-txt">{it.txt}</p>
-                </article>
-              ))}
+              {s.items.map((it) => {
+                const Tag = it.href ? 'a' : 'article';
+                const linkAttrs = it.href ? { href: it.href, target: '_blank', rel: 'noopener noreferrer' } : {};
+                return (
+                  <Tag class="mf-entry" {...linkAttrs}>
+                    <div class="mf-entry-top">
+                      <h4 class="mf-entry-name">{it.name}</h4>
+                      {it.year && <span class="mf-entry-year">{it.year}</span>}
+                    </div>
+                    {(it.place || it.role) && <p class="mf-entry-role">{it.place || it.role}</p>}
+                    <p class="mf-entry-txt">{it.txt}</p>
+                    {it.href && <span class="mf-entry-go">{t('music.scene.visit')} <span class="mf-entry-ext" aria-hidden="true">↗</span></span>}
+                  </Tag>
+                );
+              })}
             </div>
           </div>
         ))}

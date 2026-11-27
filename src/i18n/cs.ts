@@ -159,6 +159,7 @@ export const cs = {
   'music.scene.soon': 'podrobnosti brzy',
   'music.scene.back': 'zpět na scénu',
   'music.scene.sample': 'ukázka — skutečné záznamy teprve přijdou',
+  'music.scene.visit': 'web',
   'music.lh.intro': 'Otočil jsem banjo a začal znovu — brnkám levou, hmatám pravou. Pomaleji, opravdověji, a pořád je to hudba.',
   'music.lh.chord': 'F dur',
   'music.fact2.fb.label': 'hmatník',

@@ -160,6 +160,7 @@ export const ru = {
   'music.scene.soon': 'подробности скоро',
   'music.scene.back': 'к сцене',
   'music.scene.sample': 'образец — настоящие записи впереди',
+  'music.scene.visit': 'сайт',
   'music.lh.intro': 'Я перевернул банджо и начал заново — защипываю левой, зажимаю правой. Медленнее, честнее, и всё ещё музыка.',
   'music.lh.chord': 'фа мажор',
   'music.fact2.fb.label': 'накладка',
