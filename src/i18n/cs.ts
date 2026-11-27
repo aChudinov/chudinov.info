@@ -124,6 +124,8 @@ export const cs = {
 
   // ---- music · facts ----
   'music.fact0.h': 'historie',
+  'music.hist.w0': 'začátek',
+  'music.hist.t0': 'Narodil jsem se do hudební rodiny — máma na houslích, táta na flamenco kytaře.',
   'music.hist.w1': 'v 6 letech',
   'music.hist.t1': 'Klasický klavír — osm let u kláves.',
   'music.hist.w2': 'pak',
@@ -136,9 +138,9 @@ export const cs = {
   'music.hist.t5': 'Fokální dystonie ze mě udělala leváka. Nová ruka, stejné melodie.',
   'music.hist.hint': 'drnkni do 5. struny a dozvíš se víc →',
   'music.fact1.h': 'scéna',
-  'music.family.body': 'Hudbu máme v rodině — máma hrála na housle, táta na klasickou kytaru. Doma nikdy nebylo ticho.',
+  'music.family.body': 'Ještě před banjem a kódem — dům plný hudby.',
   'music.family.v1': 'já · u klavíru',
-  'music.family.v2': 'můj otec · klasická kytara',
+  'music.family.v2': 'můj otec · flamenco kytara',
   'music.family.soon': 'video brzy',
   'music.fact2.h': 'média',
   'music.media.body': 'Videa a fotky, které pro mě něco znamenají — prostor, který pořád plním.',

@@ -123,6 +123,8 @@ export const en = {
 
   // ---- music · facts ----
   'music.fact0.h': 'history',
+  'music.hist.w0': 'the beginning',
+  'music.hist.t0': 'Born into a musical family — my mother on the violin, my father on flamenco guitar.',
   'music.hist.w1': 'age 6',
   'music.hist.t1': 'Classical piano — eight years at the keys.',
   'music.hist.w2': 'then',
@@ -135,9 +137,9 @@ export const en = {
   'music.hist.t5': 'Focal dystonia turned me left-handed. New hand, same tunes.',
   'music.hist.hint': 'pluck the 5th string to learn more →',
   'music.fact1.h': 'the scene',
-  'music.family.body': 'Music runs in the family — my mother on the fiddle, my father on classical guitar. The house was never quiet.',
+  'music.family.body': 'Before the banjo, before the code — a house full of music.',
   'music.family.v1': 'me · at the piano',
-  'music.family.v2': 'my father · classical guitar',
+  'music.family.v2': 'my father · flamenco guitar',
   'music.family.soon': 'clip coming soon',
   'music.fact2.h': 'media',
   'music.media.body': 'Videos and pictures that mean something to me — a space I keep filling.',

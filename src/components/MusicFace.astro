@@ -157,6 +157,8 @@ const mf = {
   /* family: two video slots (framed like the photo window; posters until clips land) */
   .mface .mf-vids{display:grid;gap:1.1rem;margin:1.6rem 0 0}
   @media(min-width:620px){.mface .mf-vids{grid-template-columns:1fr 1fr}}
+  /* a video tucked under a single timeline entry */
+  .mface .mf-tl-vid{max-width:340px;margin:.9rem 0 .2rem}
   .mface .mf-vid{border:1px solid var(--mf-paper-line);border-radius:11px;overflow:hidden;background:var(--mf-paper-2);box-shadow:0 20px 40px -32px rgba(20,18,16,.5)}
   .mface .mf-vid-stage{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#2a2622,#1b1712);display:grid;place-items:center}
   .mface .mf-play{width:46px;height:46px;border-radius:50%;background:rgba(243,241,234,.92);display:grid;place-items:center}
@@ -308,26 +310,31 @@ const mf = {
       <div class="mf-fp" data-k="0" hidden>
         <p class="mf-fp-h">{t('music.fact0.h')}</p>
         <p class="mf-ptext">{t('music.family.body')}</p>
-        <div class="mf-vids">
-          <figure class="mf-vid">
-            <div class="mf-vid-stage"><span class="mf-vid-soon">{t('music.family.soon')}</span><span class="mf-play" aria-hidden="true"></span></div>
-            <figcaption class="mf-vid-cap">{t('music.family.v1')}</figcaption>
-          </figure>
-          <figure class="mf-vid">
-            <div class="mf-vid-stage">
-              <button type="button" class="mf-yt" data-yt="3H8U1O9GvkE" aria-label="Play my father playing guitar — 1995 TV broadcast (opens a YouTube player)">
-                <picture>
-                  <source srcset="/img/father-guitar.webp" type="image/webp" />
-                  <img class="mf-yt-poster" src="/img/father-guitar.jpg" width="640" height="360" loading="lazy" decoding="async" alt="My father playing guitar on a 1995 TV broadcast." />
-                </picture>
-                <span class="mf-play" aria-hidden="true"></span>
-              </button>
-            </div>
-            <figcaption class="mf-vid-cap">{t('music.family.v2')}</figcaption>
-          </figure>
-        </div>
         <ol class="mf-timeline">
-          <li class="mf-tl"><span class="mf-tl-node" aria-hidden="true"></span><div class="mf-tl-body"><span class="mf-tl-when">{t('music.hist.w1')}</span><p class="mf-tl-text">{t('music.hist.t1')}</p></div></li>
+          <li class="mf-tl"><span class="mf-tl-node" aria-hidden="true"></span><div class="mf-tl-body">
+            <span class="mf-tl-when">{t('music.hist.w0')}</span>
+            <p class="mf-tl-text">{t('music.hist.t0')}</p>
+            <figure class="mf-vid mf-tl-vid">
+              <div class="mf-vid-stage">
+                <button type="button" class="mf-yt" data-yt="3H8U1O9GvkE" aria-label="Play my father playing flamenco guitar — 1995 TV broadcast (opens a YouTube player)">
+                  <picture>
+                    <source srcset="/img/father-guitar.webp" type="image/webp" />
+                    <img class="mf-yt-poster" src="/img/father-guitar.jpg" width="640" height="360" loading="lazy" decoding="async" alt="My father playing flamenco guitar on a 1995 TV broadcast." />
+                  </picture>
+                  <span class="mf-play" aria-hidden="true"></span>
+                </button>
+              </div>
+              <figcaption class="mf-vid-cap">{t('music.family.v2')}</figcaption>
+            </figure>
+          </div></li>
+          <li class="mf-tl"><span class="mf-tl-node" aria-hidden="true"></span><div class="mf-tl-body">
+            <span class="mf-tl-when">{t('music.hist.w1')}</span>
+            <p class="mf-tl-text">{t('music.hist.t1')}</p>
+            <figure class="mf-vid mf-tl-vid">
+              <div class="mf-vid-stage"><span class="mf-vid-soon">{t('music.family.soon')}</span><span class="mf-play" aria-hidden="true"></span></div>
+              <figcaption class="mf-vid-cap">{t('music.family.v1')}</figcaption>
+            </figure>
+          </div></li>
           <li class="mf-tl"><span class="mf-tl-node" aria-hidden="true"></span><div class="mf-tl-body"><span class="mf-tl-when">{t('music.hist.w2')}</span><p class="mf-tl-text">{t('music.hist.t2')}</p></div></li>
           <li class="mf-tl"><span class="mf-tl-node" aria-hidden="true"></span><div class="mf-tl-body"><span class="mf-tl-when">{t('music.hist.w3')}</span><p class="mf-tl-text">{t('music.hist.t3')}</p></div></li>
           <li class="mf-tl"><span class="mf-tl-node" aria-hidden="true"></span><div class="mf-tl-body"><span class="mf-tl-when">{t('music.hist.w4')}</span><p class="mf-tl-text">{t('music.hist.t4')}</p></div></li>
