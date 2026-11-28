@@ -265,6 +265,22 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
   .mface .mf-hero .mf-lede{margin:1.3rem 0 0}
   .mface .mf-hero .mf-hint{margin:1.2rem 0 0}
 
+  /* collaborations: the vinyl IS the audio player — record on top (with a stylus), controls below */
+  .mface .mf-player{display:flex;flex-direction:column;align-items:center;gap:1.3rem}
+  .mface .mf-player .mf-audio{width:100%;max-width:420px}
+  .mface .mf-turntable--sm{--r:clamp(154px,22vw,192px);position:relative;width:var(--r);height:var(--r);overflow:visible}
+  .mface .mf-turntable--sm .mf-tt-disc{cursor:pointer}
+  .mface .mf-tt-label--amber{background:var(--mf-accent);display:grid;place-items:center}
+  .mface .mf-tt-note{color:var(--mf-ink);font-size:calc(var(--r) * .15);line-height:1;font-weight:700}
+  /* stylus: mounted at the record's top-right; drops onto the groove while playing */
+  .mface .mf-tonearm{position:absolute;top:calc(var(--r) * .03);right:calc(var(--r) * -.03);z-index:4;width:calc(var(--r) * .58);height:5px;border-radius:4px;
+    background:var(--mf-ink);transform-origin:right center;transform:rotate(19deg);transition:transform .5s var(--mf-ease);box-shadow:0 6px 12px -7px rgba(20,18,16,.5)}
+  .mface .mf-turntable--sm.is-playing .mf-tonearm{transform:rotate(30deg)}
+  .mface .mf-tonearm::after{content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;
+    background:var(--mf-ink);box-shadow:inset 0 0 0 4px var(--mf-paper-2),0 6px 12px -6px rgba(20,18,16,.5)}
+  .mface .mf-tonearm-head{position:absolute;left:-5px;top:-3.5px;width:13px;height:13px;border-radius:3px;background:var(--mf-ink)}
+  @media(prefers-reduced-motion:reduce){.mface .mf-tonearm{transition:none}}
+
   /* fact: stat */
   .mface .mf-stat{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
   .mface .mf-stat-num{font-weight:900;font-size:clamp(3rem,11vw,6rem);line-height:.85;letter-spacing:-.04em}
@@ -782,18 +798,27 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
                   </div>
                 )}
                 {it.media?.kind === 'audio' && (
-                  <div class="mf-audio mf-proj-media" data-audio>
-                    <button type="button" class="mf-audio-btn" aria-label="Play">
-                      <svg class="mf-audio-ic mf-audio-ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                      <svg class="mf-audio-ic mf-audio-ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-                    </button>
-                    <div class="mf-audio-body">
-                      <div class="mf-audio-head"><span class="mf-audio-title">{it.media.title}</span><span class="mf-audio-time">0:00</span></div>
-                      <div class="mf-audio-wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                        {WAVE.map((h, i) => <span class="mf-audio-bar" style={`--h:${h};--i:${i}`}></span>)}
+                  <div class="mf-player mf-proj-media">
+                    <div class="mf-turntable mf-turntable--sm">
+                      <div class="mf-tt-disc">
+                        <span class="mf-tt-shine" aria-hidden="true"></span>
+                        <span class="mf-tt-label mf-tt-label--amber" aria-hidden="true"><span class="mf-tt-note">♪</span></span>
                       </div>
+                      <span class="mf-tonearm" aria-hidden="true"><span class="mf-tonearm-head"></span></span>
                     </div>
-                    <audio preload="metadata" src={it.media.src}></audio>
+                    <div class="mf-audio" data-audio>
+                      <button type="button" class="mf-audio-btn" aria-label="Play">
+                        <svg class="mf-audio-ic mf-audio-ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        <svg class="mf-audio-ic mf-audio-ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                      </button>
+                      <div class="mf-audio-body">
+                        <div class="mf-audio-head"><span class="mf-audio-title">{it.media.title}</span><span class="mf-audio-time">0:00</span></div>
+                        <div class="mf-audio-wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                          {WAVE.map((h, i) => <span class="mf-audio-bar" style={`--h:${h};--i:${i}`}></span>)}
+                        </div>
+                      </div>
+                      <audio preload="metadata" src={it.media.src}></audio>
+                    </div>
                   </div>
                 )}
                 {it.href && <a class="mf-entry-go mf-entry-golink" href={it.href} target="_blank" rel="noopener noreferrer">{t('music.scene.visit')} <span class="mf-entry-ext" aria-hidden="true">↗</span></a>}
@@ -954,10 +979,9 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
     var panels = [].slice.call(root.querySelectorAll('.mf-fp'));
     var current = 'default';
     var resetDys = null; // assigned by the dystonia widget init below
-    var stopTurntable = null; // assigned by the turntable init below
     function show(k){
       if (resetDys) resetDys(); // leaving any panel resets the dystonia tester to idle
-      if (stopTurntable) stopTurntable(); // and stops the landing record
+      var _au = root.querySelectorAll('audio'); for (var _i = 0; _i < _au.length; _i++) _au[_i].pause(); // stop any playing record
       panels.forEach(function(p){
         var on = p.getAttribute('data-k') === k;
         p.hidden = !on;
@@ -1023,6 +1047,8 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
           wave = w.querySelector('.mf-audio-wave'), timeEl = w.querySelector('.mf-audio-time'),
           bars = [].slice.call(w.querySelectorAll('.mf-audio-bar'));
       if (!audio || !btn || !wave) return;
+      var pl = w.closest('.mf-player'), vinyl = pl ? pl.querySelector('.mf-turntable') : null;
+      if (vinyl) vinyl.addEventListener('click', function(){ btn.click(); }); // the record is a play toggle too
       function fmt(s){ s = Math.max(0, s | 0); return (s / 60 | 0) + ':' + ('0' + (s % 60)).slice(-2); }
       function paint(){
         var d = audio.duration || 0, c = audio.currentTime || 0, frac = d ? c / d : 0, k = Math.round(frac * bars.length);
@@ -1034,9 +1060,9 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
         if (audio.paused){ players.forEach(function(o){ var a = o.querySelector('audio'); if (a && a !== audio) a.pause(); }); audio.play(); }
         else audio.pause();
       });
-      audio.addEventListener('play', function(){ w.classList.add('is-playing'); btn.setAttribute('aria-label', 'Pause'); });
-      audio.addEventListener('pause', function(){ w.classList.remove('is-playing'); btn.setAttribute('aria-label', 'Play'); });
-      audio.addEventListener('ended', function(){ w.classList.remove('is-playing'); });
+      audio.addEventListener('play', function(){ w.classList.add('is-playing'); btn.setAttribute('aria-label', 'Pause'); if (vinyl) vinyl.classList.add('is-playing'); });
+      audio.addEventListener('pause', function(){ w.classList.remove('is-playing'); btn.setAttribute('aria-label', 'Play'); if (vinyl) vinyl.classList.remove('is-playing'); });
+      audio.addEventListener('ended', function(){ w.classList.remove('is-playing'); if (vinyl) vinyl.classList.remove('is-playing'); });
       audio.addEventListener('timeupdate', paint);
       audio.addEventListener('loadedmetadata', paint);
       function seek(x){ var r = wave.getBoundingClientRect(); var frac = Math.min(1, Math.max(0, (x - r.left) / r.width)); if (audio.duration) audio.currentTime = frac * audio.duration; paint(); }
@@ -1059,26 +1085,6 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
         if (!open){ var a = card.querySelector('audio'); if (a) a.pause(); }
       });
     });
-
-    // landing turntable: click the record to spin it, drop the tonearm and play a clip
-    var tt = root.querySelector('.mf-turntable');
-    if (tt){
-      var ttPlay = tt.querySelector('.mf-tt-play');
-      var ttAudio = tt.querySelector('.mf-tt-audio');
-      var ttCue = root.querySelector('.mf-tt-cue .mf-tt-cue-tx');
-      function ttSetCue(txt){ if (ttCue) ttCue.textContent = txt; }
-      stopTurntable = function(){
-        if (!tt.classList.contains('is-playing')) return;
-        tt.classList.remove('is-playing'); ttPlay.setAttribute('aria-pressed', 'false'); ttSetCue(mf.ttPlay);
-        if (ttAudio){ try { ttAudio.pause(); ttAudio.currentTime = 0; } catch(e){} }
-      };
-      ttPlay.addEventListener('click', function(){
-        if (tt.classList.contains('is-playing')){ stopTurntable(); return; }
-        tt.classList.add('is-playing'); ttPlay.setAttribute('aria-pressed', 'true'); ttSetCue(mf.ttPlaying);
-        if (ttAudio){ try { ttAudio.currentTime = 0; var p = ttAudio.play(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
-      });
-      if (ttAudio) ttAudio.addEventListener('ended', stopTurntable);
-    }
 
     // dystonia: interactive signal tester — every task reaches the finger (hardware fine)
     // except "play banjo", which scrambles in the motor map (software) and the finger curls
