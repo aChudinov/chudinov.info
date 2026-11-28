@@ -272,20 +272,34 @@ const SCENE: SceneCat[] = [
   .mface .mf-mem{display:grid;gap:.9rem;margin:1.5rem 0 0}
   @media(min-width:560px){.mface .mf-mem{grid-template-columns:1fr 1fr}}
   /* scene cards — now buttons that open a sub-page; shadow matches the fretboard panel */
-  .mface .mf-mem-card{display:flex;align-items:center;gap:1rem;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;
-    padding:1.05rem 1.15rem;background:var(--mf-paper-2);border:1px solid var(--mf-paper-line);border-radius:10px;
+  .mface .mf-mem-card{display:flex;align-items:flex-start;gap:1rem;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;
+    padding:1.15rem 1.2rem;background:var(--mf-paper-2);border:1px solid var(--mf-paper-line);border-radius:12px;
     box-shadow:0 24px 44px -32px rgba(20,18,16,.5);transition:border-color .2s ease,transform .2s var(--mf-ease),box-shadow .25s ease}
   .mface .mf-mem-card:hover{border-color:var(--mf-accent);transform:translateY(-2px);box-shadow:0 30px 52px -30px rgba(20,18,16,.55)}
   .mface .mf-mem-card:focus-visible{outline:2.5px solid var(--mf-accent-ink);outline-offset:3px}
-  .mface .mf-mem-ic{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:9px;
-    background:var(--mf-paper);border:1px solid var(--mf-paper-line);color:var(--mf-accent-ink);transition:color .2s ease,border-color .2s ease}
+  .mface .mf-mem-ic{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;
+    background:var(--mf-paper);border:1px solid var(--mf-paper-line);color:var(--mf-accent-ink);transition:color .2s ease,border-color .2s ease,background .2s ease}
   .mface .mf-mem-ic svg{width:23px;height:23px;display:block}
   .mface .mf-mem-card:hover .mf-mem-ic{color:var(--mf-accent);border-color:var(--mf-accent)}
   .mface .mf-mem-body{flex:1 1 auto;min-width:0}
-  .mface .mf-mem-tag{display:block;margin:0;font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mf-accent-ink)}
-  .mface .mf-mem-txt{display:block;margin:.3rem 0 0;color:var(--mf-on-paper-soft);font-size:.9rem;line-height:1.45}
-  .mface .mf-mem-go{flex:none;font-size:1.15rem;line-height:1;color:var(--mf-on-paper-soft);transition:transform .2s var(--mf-ease),color .2s ease}
+  .mface .mf-mem-top{display:flex;align-items:center;gap:.55rem}
+  .mface .mf-mem-tag{margin:0;font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mf-accent-ink)}
+  .mface .mf-mem-count{font-family:var(--mf-mono);font-size:.62rem;line-height:1.3;color:var(--mf-on-paper-soft);border:1px solid var(--mf-paper-line);border-radius:999px;padding:.08rem .42rem;font-variant-numeric:tabular-nums}
+  .mface .mf-mem-txt{display:block;margin:.35rem 0 0;color:var(--mf-on-paper-soft);font-size:.9rem;line-height:1.45}
+  /* a "peek" into the drawer — the real logos stacked, fanning open on hover */
+  .mface .mf-mem-peek{display:flex;align-items:center;margin-top:.8rem;padding-left:1px}
+  .mface .mf-mem-chip{flex:none;width:32px;height:32px;border-radius:8px;background:#fff;border:1px solid var(--mf-paper-line);
+    display:grid;place-items:center;overflow:hidden;margin-left:-9px;box-shadow:0 3px 8px -4px rgba(20,18,16,.45);
+    transition:margin-left .28s var(--mf-ease),transform .28s var(--mf-ease)}
+  .mface .mf-mem-chip:first-child{margin-left:0}
+  .mface .mf-mem-chip img{width:100%;height:100%;object-fit:contain;padding:3px}
+  .mface .mf-mem-chip--ic{background:var(--mf-paper);color:var(--mf-accent-ink)}
+  .mface .mf-mem-chip--ic svg{width:16px;height:16px}
+  .mface .mf-mem-card:hover .mf-mem-chip{margin-left:-1px}
+  .mface .mf-mem-card:hover .mf-mem-chip:first-child{margin-left:0}
+  .mface .mf-mem-go{flex:none;font-size:1.15rem;line-height:1;margin-top:.1rem;color:var(--mf-on-paper-soft);transition:transform .2s var(--mf-ease),color .2s ease}
   .mface .mf-mem-card:hover .mf-mem-go{transform:translateX(3px);color:var(--mf-accent-ink)}
+  @media(prefers-reduced-motion:reduce){.mface .mf-mem-chip{transition:none}}
   .mface .mf-soon{margin:1.1rem 0 0;font-family:var(--mf-mono);font-size:.76rem;color:var(--mf-on-paper-soft)}
   /* scene sub-pages */
   .mface .mf-scene:not([hidden]){animation:mf-fade .32s var(--mf-ease)}
@@ -621,8 +635,20 @@ const SCENE: SceneCat[] = [
               <button type="button" class="mf-mem-card" data-sub={s.id} aria-label={`${t(s.tagKey)} — ${t(s.bodyKey)}`}>
                 <span class="mf-mem-ic" aria-hidden="true" set:html={ICON[s.id]} />
                 <span class="mf-mem-body">
-                  <span class="mf-mem-tag">{t(s.tagKey)}</span>
+                  <span class="mf-mem-top">
+                    <span class="mf-mem-tag">{t(s.tagKey)}</span>
+                    <span class="mf-mem-count">{s.items.length}</span>
+                  </span>
                   <span class="mf-mem-txt">{t(s.bodyKey)}</span>
+                  <span class="mf-mem-peek" aria-hidden="true">
+                    {s.items.some((it) => it.logo)
+                      ? s.items.filter((it) => it.logo).map((it) => (
+                          <span class="mf-mem-chip"><img src={it.logo} alt="" loading="lazy" decoding="async" /></span>
+                        ))
+                      : s.items.map((it) => (
+                          <span class="mf-mem-chip mf-mem-chip--ic" set:html={ICON_MEDIA[(it.media && it.media.kind) || 'branch'] || ICON_MEDIA.branch} />
+                        ))}
+                  </span>
                 </span>
                 <span class="mf-mem-go" aria-hidden="true">→</span>
               </button>
