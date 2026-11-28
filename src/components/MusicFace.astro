@@ -1078,14 +1078,16 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
     var NOTES = ['♪', '♫', '♩', '♬'];
     function noteBurst(x, ev){
       if (REDUCE || !gStrings) return;
-      // spawn the note where the string was actually plucked (fall back to upper third for keyboard)
+      // spawn the note where the string was actually plucked (fall back to upper third for keyboard).
+      // Keep a floor (~150) so the note has room to rise & fade inside the viewBox instead of
+      // getting clipped off the top when you pluck right by the nut.
       var y = TOP + (BRIDGEY - TOP) * 0.32;
       if (ev && typeof ev.clientY === 'number' && svg && svg.getScreenCTM){
         var ctm = svg.getScreenCTM();
         if (ctm){
           var sp = svg.createSVGPoint(); sp.x = ev.clientX; sp.y = ev.clientY;
           var up = sp.matrixTransform(ctm.inverse());
-          y = Math.max(TOP, Math.min(BRIDGEY, up.y));
+          y = Math.max(150, Math.min(BRIDGEY, up.y));
         }
       }
       var n = el('text', { 'class':'mf-svg-note', x: x, y: y,
