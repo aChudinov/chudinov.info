@@ -872,7 +872,9 @@ const SCENE: SceneCat[] = [
     // ---- fact panels: pluck a string to swap the shown panel ----
     var panels = [].slice.call(root.querySelectorAll('.mf-fp'));
     var current = 'default';
+    var resetDys = null; // assigned by the dystonia widget init below
     function show(k){
+      if (resetDys) resetDys(); // leaving any panel resets the dystonia tester to idle
       panels.forEach(function(p){
         var on = p.getAttribute('data-k') === k;
         p.hidden = !on;
@@ -963,7 +965,8 @@ const SCENE: SceneCat[] = [
       var sigBrain = sig.querySelector('.mf-dys-brain');
       var sigFinger = sig.querySelector('.mf-dys-finger');
       var sigMsg = sig.querySelector('.mf-dys-msg');
-      var sigBusy = false;
+      var sigIdle = sigMsg.textContent; // the default "// send a command" line
+      var sigBusy = false, sigTimer = null;
       function sigRun(task, bad){
         if (sigBusy) return; sigBusy = true;
         sig.classList.remove('is-send', 'is-glitch', 'show-ok', 'show-fail');
@@ -974,7 +977,7 @@ const SCENE: SceneCat[] = [
         sig.classList.add(bad ? 'is-glitch' : 'is-send');
         if (bad) sigBrain.classList.add('glitch');
         var dur = reduce ? 160 : (bad ? 1100 : 900);
-        setTimeout(function(){
+        sigTimer = setTimeout(function(){
           sig.classList.remove('is-busy');
           if (bad){ sigFinger.classList.add('fail'); sig.classList.add('show-fail'); }
           else { sigFinger.classList.add('ok'); sig.classList.add('show-ok'); }
@@ -982,6 +985,13 @@ const SCENE: SceneCat[] = [
           sigBusy = false;
         }, dur);
       }
+      resetDys = function(){ // back to idle — called when the panel is left/re-shown
+        if (sigTimer){ clearTimeout(sigTimer); sigTimer = null; }
+        sig.classList.remove('is-busy', 'is-send', 'is-glitch', 'show-ok', 'show-fail');
+        sigBrain.classList.remove('glitch'); sigFinger.classList.remove('ok', 'fail');
+        sigMsg.textContent = sigIdle;
+        sigBusy = false;
+      };
       [].slice.call(sig.querySelectorAll('[data-task]')).forEach(function(b){
         b.addEventListener('click', function(){ sigRun(b.getAttribute('data-task'), b.hasAttribute('data-bad')); });
       });
