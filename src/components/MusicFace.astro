@@ -228,7 +228,7 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
   @keyframes mf-spin{to{transform:rotate(360deg)}}
   .mface .mf-tt-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;
     background:radial-gradient(120% 90% at 30% 22%,rgba(255,255,255,.1),transparent 55%)}
-  .mface .mf-tt-label{position:absolute;top:50%;left:50%;width:52%;height:52%;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;
+  .mface .mf-tt-label{position:absolute;top:50%;left:50%;width:40%;height:40%;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;
     border:3px solid rgba(20,18,16,.35);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
   .mface .mf-tt-label img{width:100%;height:100%;object-fit:cover;display:block}
   .mface .mf-tt-hole{position:absolute;top:50%;left:50%;width:4.5%;height:4.5%;transform:translate(-50%,-50%);border-radius:50%;z-index:2;
@@ -274,11 +274,12 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
   .mface .mf-tt-note{color:var(--mf-ink);font-size:calc(var(--r) * .15);line-height:1;font-weight:700}
   /* stylus: mounted at the record's top-right; drops onto the groove while playing */
   .mface .mf-tonearm{position:absolute;top:calc(var(--r) * .03);right:calc(var(--r) * -.03);z-index:4;width:calc(var(--r) * .58);height:5px;border-radius:4px;
-    background:var(--mf-ink);transform-origin:right center;transform:rotate(4deg);transition:transform .5s var(--mf-ease);box-shadow:0 6px 12px -7px rgba(20,18,16,.5)}
+    background:#c4bfb5;transform-origin:right center;transform:rotate(-86deg);transition:transform .55s var(--mf-ease);
+    box-shadow:0 0 0 1px rgba(20,18,16,.18),0 6px 12px -7px rgba(20,18,16,.5)}
   .mface .mf-turntable--sm.is-playing .mf-tonearm{transform:rotate(-22deg)}
   .mface .mf-tonearm::after{content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;
-    background:var(--mf-ink);box-shadow:inset 0 0 0 4px var(--mf-paper-2),0 6px 12px -6px rgba(20,18,16,.5)}
-  .mface .mf-tonearm-head{position:absolute;left:-5px;top:-3.5px;width:13px;height:13px;border-radius:3px;background:var(--mf-ink)}
+    background:var(--mf-ink);box-shadow:inset 0 0 0 4px #c4bfb5,0 6px 12px -6px rgba(20,18,16,.5)}
+  .mface .mf-tonearm-head{position:absolute;left:-4px;top:-4px;width:14px;height:14px;border-radius:3px;background:var(--mf-accent);box-shadow:0 0 0 1px rgba(20,18,16,.25)}
   @media(prefers-reduced-motion:reduce){.mface .mf-tonearm{transition:none}}
 
   /* fact: stat */
