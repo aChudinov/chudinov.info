@@ -158,6 +158,7 @@ export const cs = {
   'music.scene.c4b': 'nahrávání, hostování a vedlejší projekty',
   'music.scene.soon': 'podrobnosti brzy',
   'music.scene.back': 'zpět na scénu',
+  'music.scene.f.all': 'vše',
   'music.scene.sample': 'ukázka — skutečné záznamy teprve přijdou',
   'music.scene.visit': 'web',
   'music.lh.intro': 'Otočil jsem banjo a začal znovu — brnkám levou, hmatám pravou. Pomaleji, opravdověji, a pořád je to hudba.',

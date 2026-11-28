@@ -157,6 +157,7 @@ export const en = {
   'music.scene.c4b': 'sessions, guest spots and side projects',
   'music.scene.soon': 'full entries coming soon',
   'music.scene.back': 'the scene',
+  'music.scene.f.all': 'all',
   'music.scene.sample': 'sample — real entries coming',
   'music.scene.visit': 'visit',
   'music.lh.intro': 'So I turned the banjo over and started again — picking with the left hand, fretting with the right. Slower, truer, still the music.',
