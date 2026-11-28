@@ -248,6 +248,23 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
   .mface .mf-landing .mf-hint{margin:1.2rem 0 0}
   @media(prefers-reduced-motion:reduce){.mface .mf-turntable.is-playing .mf-tt-disc{animation:none}}
 
+  /* home: editorial stage hero — the live photo warmed to the palette, name set over it */
+  .mface .mf-hero{max-width:560px}
+  .mface .mf-hero-fig{position:relative;margin:0;border-radius:14px;overflow:hidden;aspect-ratio:16/11;box-shadow:0 34px 60px -30px rgba(20,18,16,.55)}
+  .mface .mf-hero-fig img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 32%;
+    filter:grayscale(.3) sepia(.42) saturate(.9) contrast(1.06) brightness(.97)}
+  .mface .mf-hero-fig::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(20,18,16,0) 36%,rgba(20,18,16,.32) 60%,rgba(20,18,16,.88) 100%)}
+  .mface .mf-hero-spot{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+    background:radial-gradient(56% 46% at 52% 24%,rgba(217,138,31,.32),transparent 68%)}
+  .mface .mf-hero-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:.18rem;
+    padding:clamp(1rem,3vw,1.7rem)}
+  .mface .mf-hero-eyebrow{font-family:var(--mf-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mf-accent)}
+  .mface .mf-hero-name{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.025em;line-height:1.02;color:#fff;text-wrap:balance}
+  .mface .mf-hero-role{font-family:var(--mf-mono);font-size:.82rem;letter-spacing:.04em;color:rgba(255,255,255,.82)}
+  .mface .mf-hero .mf-lede{margin:1.3rem 0 0}
+  .mface .mf-hero .mf-hint{margin:1.2rem 0 0}
+
   /* fact: stat */
   .mface .mf-stat{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
   .mface .mf-stat-num{font-weight:900;font-size:clamp(3rem,11vw,6rem);line-height:.85;letter-spacing:-.04em}
@@ -645,31 +662,22 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
 
     <!-- FACT STAGE -->
     <div class="mf-stage" aria-live="polite">
-      <!-- default: the music side as a bluegrass record — photo sleeve + a vinyl that
-           slides out and spins on hover, with album-style credits as liner notes -->
+      <!-- default: editorial stage hero — big duotone/spotlit live photo with name over it -->
       <div class="mf-fp mf-fp-intro" data-k="default">
-        <div class="mf-landing">
-          <div class="mf-turntable">
-            <button type="button" class="mf-tt-play" aria-pressed="false" aria-label={t('music.intro.play')}>
-              <span class="mf-tt-disc">
-                <span class="mf-tt-shine" aria-hidden="true"></span>
-                <span class="mf-tt-label">
-                  <picture>
-                    <source srcset="/img/alexey-live.webp" type="image/webp" />
-                    <img src="/img/alexey-live.jpg" width="1500" height="1000" loading="lazy" decoding="async"
-                      alt="Alexey Chudinov playing the five-string banjo on stage." />
-                  </picture>
-                  <span class="mf-tt-hole" aria-hidden="true"></span>
-                </span>
-                <span class="mf-tt-cta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </span>
-            </button>
-            <audio class="mf-tt-audio" preload="none" src="/audio/demo-roll.mp3"></audio>
-          </div>
-          <p class="mf-tt-cue" aria-live="polite"><span class="mf-tt-cue-tx">{t('music.intro.play')}</span></p>
-          <p class="mf-vinyl-cat">{t('music.intro.cat')}</p>
-          <h3 class="mf-vinyl-artist">{t('music.intro.artist')}</h3>
-          <p class="mf-vinyl-sub">{t('music.intro.sub')}</p>
+        <div class="mf-hero">
+          <figure class="mf-hero-fig">
+            <picture>
+              <source srcset="/img/alexey-live.webp" type="image/webp" />
+              <img src="/img/alexey-live.jpg" width="1500" height="1000" loading="lazy" decoding="async"
+                alt="Alexey Chudinov playing the five-string banjo on stage under stage lights." />
+            </picture>
+            <span class="mf-hero-spot" aria-hidden="true"></span>
+            <figcaption class="mf-hero-cap">
+              <span class="mf-hero-eyebrow">{t('music.intro.cat')}</span>
+              <span class="mf-hero-name">{t('music.intro.artist')}</span>
+              <span class="mf-hero-role">{t('music.intro.sub')}</span>
+            </figcaption>
+          </figure>
           <p class="mf-lede" set:html={t('music.intro')}></p>
           <p class="mf-hint">{t('music.intro.hint')}</p>
         </div>
