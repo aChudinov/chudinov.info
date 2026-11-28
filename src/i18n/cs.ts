@@ -121,6 +121,9 @@ export const cs = {
     'Vedle kódu tu vždycky byla hudba — velká část mého života, co si pamatuju. Bluegrass a <span class="mf-hl">pětistrunné banjo</span>.',
   'music.intro.hint': 'drnkni do struny a vyvoláš fakt →',
   'music.intro.caption': 'na pódiu — pětistrunka, vepředu',
+  'music.intro.artist': 'Alexey Chudinov',
+  'music.intro.sub': 'pětistrunné banjo · bluegrass',
+  'music.intro.cat': 'soul.02 · strana B',
 
   // ---- music · facts ----
   'music.fact0.h': 'historie',

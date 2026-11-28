@@ -211,6 +211,34 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
   .mface .mf-fp-h{font-family:var(--mf-mono);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mf-accent-ink);margin:0 0 1.1rem}
   .mface .mf-hint{font-family:var(--mf-mono);font-size:.8rem;color:var(--mf-on-paper-soft);margin:1.4rem 0 0}
 
+  /* intro as a bluegrass record: photo sleeve + a vinyl that slides out & spins on hover.
+     The art box reserves the disc's travel room on the right so it never covers the notes. */
+  .mface .mf-vinyl{display:flex;align-items:center;gap:clamp(1rem,3vw,2rem);flex-wrap:wrap}
+  .mface .mf-vinyl-art{--s:clamp(200px,24vw,280px);position:relative;flex:none;width:calc(var(--s) * 1.42);height:var(--s);border-radius:6px}
+  .mface .mf-vinyl-art:focus-visible{outline:2.5px solid var(--mf-accent-ink);outline-offset:6px}
+  .mface .mf-sleeve{position:absolute;top:0;left:0;z-index:1;margin:0;width:var(--s);height:var(--s);border-radius:5px;overflow:hidden;
+    border:1px solid var(--mf-paper-line);background:var(--mf-paper-2);box-shadow:0 34px 60px -30px rgba(20,18,16,.6)}
+  .mface .mf-sleeve img{display:block;width:100%;height:100%;object-fit:cover}
+  .mface .mf-disc-wrap{position:absolute;top:0;left:0;width:var(--s);height:var(--s);z-index:0;transform:translateX(22%);transition:transform .55s var(--mf-ease)}
+  .mface .mf-vinyl-art:hover .mf-disc-wrap,.mface .mf-vinyl-art:focus-visible .mf-disc-wrap{transform:translateX(42%)}
+  .mface .mf-disc{width:100%;height:100%;border-radius:50%;
+    background:conic-gradient(from 210deg,transparent 0 78%,rgba(255,255,255,.08) 86%,transparent 93%),
+      repeating-radial-gradient(circle at 50% 50%,#17130f 0 1.6px,#241d16 1.6px 3.6px);
+    box-shadow:0 30px 55px -26px rgba(20,18,16,.6),inset 0 0 0 1px rgba(0,0,0,.45)}
+  .mface .mf-vinyl-art:hover .mf-disc,.mface .mf-vinyl-art:focus-visible .mf-disc{animation:mf-spin 3.4s linear infinite}
+  @keyframes mf-spin{to{transform:rotate(360deg)}}
+  .mface .mf-disc-label{position:absolute;top:50%;left:50%;width:35%;height:35%;transform:translate(-50%,-50%);border-radius:50%;
+    background:var(--mf-accent);box-shadow:inset 0 0 0 1px rgba(20,18,16,.3),inset 0 0 0 4px rgba(255,255,255,.12)}
+  .mface .mf-disc-label::after{content:"";position:absolute;top:50%;left:50%;width:14%;height:14%;transform:translate(-50%,-50%);border-radius:50%;background:var(--mf-paper)}
+  .mface .mf-vinyl-notes{flex:1 1 240px;min-width:0}
+  .mface .mf-vinyl-cat{margin:0;font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mf-accent-ink)}
+  .mface .mf-vinyl-artist{margin:.35rem 0 0;font-size:clamp(1.5rem,2.7vw,2.15rem);font-weight:800;letter-spacing:-.02em;line-height:1.04;color:var(--mf-on-paper)}
+  .mface .mf-vinyl-sub{margin:.3rem 0 0;font-family:var(--mf-mono);font-size:.8rem;letter-spacing:.04em;color:var(--mf-on-paper-soft)}
+  .mface .mf-vinyl .mf-lede{margin:1.1rem 0 0;font-size:clamp(1rem,1.3vw,1.15rem)}
+  @media(prefers-reduced-motion:reduce){
+    .mface .mf-vinyl-art:hover .mf-disc,.mface .mf-vinyl-art:focus-visible .mf-disc{animation:none}
+  }
+
   /* fact: stat */
   .mface .mf-stat{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
   .mface .mf-stat-num{font-weight:900;font-size:clamp(3rem,11vw,6rem);line-height:.85;letter-spacing:-.04em}
@@ -593,7 +621,6 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
     <div class="mf-menu">
       <div class="mf-menu-inner">
       <h2 class="mf-title">{t('music.title.main')}<span class="mf-amp">.</span></h2>
-      <p class="mf-menu-hint"><span class="mf-hint-ar" aria-hidden="true">↑</span><span class="mf-hint-tx">{t('music.menuHint')}</span></p>
       <div class="mf-instr">
         <svg class="mf-instr-svg" viewBox="80 44 240 636" role="group"
           aria-label={t('music.instr.aria')}>
@@ -609,19 +636,30 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
 
     <!-- FACT STAGE -->
     <div class="mf-stage" aria-live="polite">
-      <!-- default: generic intro + stage photo (framed like the IT code windows) -->
+      <!-- default: the music side as a bluegrass record — photo sleeve + a vinyl that
+           slides out and spins on hover, with album-style credits as liner notes -->
       <div class="mf-fp mf-fp-intro" data-k="default">
-        <p class="mf-lede" set:html={t('music.intro')}></p>
-        <figure class="mf-photo">
-          <div class="mf-photo-bar" aria-hidden="true"><span class="mf-pd"></span><span class="mf-pd"></span><span class="mf-pd"></span><span class="mf-photo-name">live.jpg</span></div>
-          <picture>
-            <source srcset="/img/alexey-live.webp" type="image/webp" />
-            <img class="mf-photo-img" src="/img/alexey-live.jpg" width="1500" height="1000" loading="lazy" decoding="async"
-              alt="Alexey Chudinov playing the five-string banjo on stage under blue and red lights." />
-          </picture>
-          <figcaption class="mf-photo-cap">{t('music.intro.caption')}</figcaption>
-        </figure>
-        <p class="mf-hint">{t('music.intro.hint')}</p>
+        <div class="mf-vinyl">
+          <div class="mf-vinyl-art" tabindex="0" aria-label={t('music.intro.caption')}>
+            <div class="mf-disc-wrap" aria-hidden="true">
+              <div class="mf-disc"><span class="mf-disc-label"></span></div>
+            </div>
+            <figure class="mf-sleeve">
+              <picture>
+                <source srcset="/img/alexey-live.webp" type="image/webp" />
+                <img src="/img/alexey-live.jpg" width="1500" height="1000" loading="lazy" decoding="async"
+                  alt="Alexey Chudinov playing the five-string banjo on stage under blue and red lights." />
+              </picture>
+            </figure>
+          </div>
+          <div class="mf-vinyl-notes">
+            <p class="mf-vinyl-cat">{t('music.intro.cat')}</p>
+            <h3 class="mf-vinyl-artist">{t('music.intro.artist')}</h3>
+            <p class="mf-vinyl-sub">{t('music.intro.sub')}</p>
+            <p class="mf-lede" set:html={t('music.intro')}></p>
+            <p class="mf-hint">{t('music.intro.hint')}</p>
+          </div>
+        </div>
       </div>
 
       <!-- string 1 · history + family roots (data-k=0) -->

@@ -120,6 +120,9 @@ export const en = {
     'Alongside the code, there has always been music — a big part of my life for as long as I can remember. Bluegrass, and the <span class="mf-hl">5-string banjo</span>.',
   'music.intro.hint': 'pluck a string to pull up a fact →',
   'music.intro.caption': 'on stage — the 5-string, out in front',
+  'music.intro.artist': 'Alexey Chudinov',
+  'music.intro.sub': '5-string banjo · bluegrass',
+  'music.intro.cat': 'soul.02 · side B',
 
   // ---- music · facts ----
   'music.fact0.h': 'history',
