@@ -124,6 +124,8 @@ export const cs = {
   'music.intro.artist': 'Alexey Chudinov',
   'music.intro.sub': 'pětistrunné banjo · bluegrass',
   'music.intro.cat': 'soul.02 · strana B',
+  'music.intro.play': 'klikni a přehraj',
+  'music.intro.playing': 'hraje…',
 
   // ---- music · facts ----
   'music.fact0.h': 'historie',

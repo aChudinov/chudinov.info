@@ -125,6 +125,8 @@ export const ru = {
   'music.intro.artist': 'Алексей Чудинов',
   'music.intro.sub': '5-струнное банджо · блюграсс',
   'music.intro.cat': 'soul.02 · сторона B',
+  'music.intro.play': 'нажми, чтобы послушать',
+  'music.intro.playing': 'играет…',
 
   // ---- music · facts ----
   'music.fact0.h': 'история',

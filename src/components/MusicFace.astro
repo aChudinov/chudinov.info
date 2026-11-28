@@ -15,6 +15,8 @@ const mf = {
   pluckAria: t('music.string.aria'),
   captionLeft: t('music.fact2.caption.left'),
   captionRight: t('music.fact2.caption.right'),
+  ttPlay: t('music.intro.play'),
+  ttPlaying: t('music.intro.playing'),
   dysMsg: {
     type: t('music.dys.m.type'),
     nopicks: t('music.dys.m.nopicks'),
@@ -211,33 +213,40 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
   .mface .mf-fp-h{font-family:var(--mf-mono);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mf-accent-ink);margin:0 0 1.1rem}
   .mface .mf-hint{font-family:var(--mf-mono);font-size:.8rem;color:var(--mf-on-paper-soft);margin:1.4rem 0 0}
 
-  /* intro as a bluegrass record: photo sleeve + a vinyl that slides out & spins on hover.
-     The art box reserves the disc's travel room on the right so it never covers the notes. */
-  .mface .mf-vinyl{display:flex;align-items:center;gap:clamp(1rem,3vw,2rem);flex-wrap:wrap}
-  .mface .mf-vinyl-art{--s:clamp(200px,24vw,280px);position:relative;flex:none;width:calc(var(--s) * 1.42);height:var(--s);border-radius:6px}
-  .mface .mf-vinyl-art:focus-visible{outline:2.5px solid var(--mf-accent-ink);outline-offset:6px}
-  .mface .mf-sleeve{position:absolute;top:0;left:0;z-index:1;margin:0;width:var(--s);height:var(--s);border-radius:5px;overflow:hidden;
-    border:1px solid var(--mf-paper-line);background:var(--mf-paper-2);box-shadow:0 34px 60px -30px rgba(20,18,16,.6)}
-  .mface .mf-sleeve img{display:block;width:100%;height:100%;object-fit:cover}
-  .mface .mf-disc-wrap{position:absolute;top:0;left:0;width:var(--s);height:var(--s);z-index:0;transform:translateX(22%);transition:transform .55s var(--mf-ease)}
-  .mface .mf-vinyl-art:hover .mf-disc-wrap,.mface .mf-vinyl-art:focus-visible .mf-disc-wrap{transform:translateX(42%)}
-  .mface .mf-disc{width:100%;height:100%;border-radius:50%;
-    background:conic-gradient(from 210deg,transparent 0 78%,rgba(255,255,255,.08) 86%,transparent 93%),
-      repeating-radial-gradient(circle at 50% 50%,#17130f 0 1.6px,#241d16 1.6px 3.6px);
-    box-shadow:0 30px 55px -26px rgba(20,18,16,.6),inset 0 0 0 1px rgba(0,0,0,.45)}
-  .mface .mf-vinyl-art:hover .mf-disc,.mface .mf-vinyl-art:focus-visible .mf-disc{animation:mf-spin 3.4s linear infinite}
+  /* intro as a playable record, centred: click it → it spins and a banjo clip plays.
+     Your photo is the spinning label. Credits sit below. */
+  .mface .mf-landing{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:580px;margin-inline:auto}
+  .mface .mf-turntable{--r:clamp(230px,30vw,308px);position:relative;width:var(--r);height:var(--r)}
+  .mface .mf-tt-play{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+  .mface .mf-tt-play:focus-visible{outline:2.5px solid var(--mf-accent-ink);outline-offset:6px;border-radius:50%}
+  .mface .mf-tt-disc{position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 210deg,transparent 0 76%,rgba(255,255,255,.09) 85%,transparent 92%),
+      repeating-radial-gradient(circle at 50% 50%,#17130f 0 1.7px,#241d16 1.7px 3.8px);
+    box-shadow:0 34px 60px -26px rgba(20,18,16,.62),inset 0 0 0 1px rgba(0,0,0,.5);transition:transform .3s var(--mf-ease)}
+  .mface .mf-tt-play:hover .mf-tt-disc{transform:scale(1.015)}
+  .mface .mf-turntable.is-playing .mf-tt-disc{animation:mf-spin 2.4s linear infinite}
   @keyframes mf-spin{to{transform:rotate(360deg)}}
-  .mface .mf-disc-label{position:absolute;top:50%;left:50%;width:35%;height:35%;transform:translate(-50%,-50%);border-radius:50%;
-    background:var(--mf-accent);box-shadow:inset 0 0 0 1px rgba(20,18,16,.3),inset 0 0 0 4px rgba(255,255,255,.12)}
-  .mface .mf-disc-label::after{content:"";position:absolute;top:50%;left:50%;width:14%;height:14%;transform:translate(-50%,-50%);border-radius:50%;background:var(--mf-paper)}
-  .mface .mf-vinyl-notes{flex:1 1 240px;min-width:0}
-  .mface .mf-vinyl-cat{margin:0;font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mf-accent-ink)}
-  .mface .mf-vinyl-artist{margin:.35rem 0 0;font-size:clamp(1.5rem,2.7vw,2.15rem);font-weight:800;letter-spacing:-.02em;line-height:1.04;color:var(--mf-on-paper)}
+  .mface .mf-tt-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+    background:radial-gradient(120% 90% at 30% 22%,rgba(255,255,255,.1),transparent 55%)}
+  .mface .mf-tt-label{position:absolute;top:50%;left:50%;width:52%;height:52%;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;
+    border:3px solid rgba(20,18,16,.35);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+  .mface .mf-tt-label img{width:100%;height:100%;object-fit:cover;display:block}
+  .mface .mf-tt-hole{position:absolute;top:50%;left:50%;width:4.5%;height:4.5%;transform:translate(-50%,-50%);border-radius:50%;z-index:2;
+    background:var(--mf-paper);box-shadow:0 0 0 3px rgba(20,18,16,.5)}
+  /* a play / pause affordance over the centre (hidden while spinning) */
+  .mface .mf-tt-cta{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;width:54px;height:54px;border-radius:50%;
+    background:rgba(20,18,16,.6);display:grid;place-items:center;opacity:0;transition:opacity .2s ease;pointer-events:none}
+  .mface .mf-tt-cta svg{width:22px;height:22px;color:#fff}
+  .mface .mf-tt-play:hover .mf-tt-cta,.mface .mf-tt-play:focus-visible .mf-tt-cta{opacity:1}
+  .mface .mf-turntable.is-playing .mf-tt-cta{opacity:0}
+  .mface .mf-tt-cue{margin:1.1rem 0 0;font-family:var(--mf-mono);font-size:.74rem;letter-spacing:.08em;color:var(--mf-on-paper-soft)}
+  .mface .mf-turntable.is-playing + .mf-tt-cue{color:var(--mf-accent-ink)}
+  .mface .mf-vinyl-cat{margin:1.1rem 0 0;font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mf-accent-ink)}
+  .mface .mf-vinyl-artist{margin:.3rem 0 0;font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.04;color:var(--mf-on-paper)}
   .mface .mf-vinyl-sub{margin:.3rem 0 0;font-family:var(--mf-mono);font-size:.8rem;letter-spacing:.04em;color:var(--mf-on-paper-soft)}
-  .mface .mf-vinyl .mf-lede{margin:1.1rem 0 0;font-size:clamp(1rem,1.3vw,1.15rem)}
-  @media(prefers-reduced-motion:reduce){
-    .mface .mf-vinyl-art:hover .mf-disc,.mface .mf-vinyl-art:focus-visible .mf-disc{animation:none}
-  }
+  .mface .mf-landing .mf-lede{margin:1.1rem auto 0;font-size:clamp(1rem,1.3vw,1.15rem);max-width:46ch}
+  .mface .mf-landing .mf-hint{margin:1.2rem 0 0}
+  @media(prefers-reduced-motion:reduce){.mface .mf-turntable.is-playing .mf-tt-disc{animation:none}}
 
   /* fact: stat */
   .mface .mf-stat{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
@@ -639,26 +648,30 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
       <!-- default: the music side as a bluegrass record — photo sleeve + a vinyl that
            slides out and spins on hover, with album-style credits as liner notes -->
       <div class="mf-fp mf-fp-intro" data-k="default">
-        <div class="mf-vinyl">
-          <div class="mf-vinyl-art" tabindex="0" aria-label={t('music.intro.caption')}>
-            <div class="mf-disc-wrap" aria-hidden="true">
-              <div class="mf-disc"><span class="mf-disc-label"></span></div>
-            </div>
-            <figure class="mf-sleeve">
-              <picture>
-                <source srcset="/img/alexey-live.webp" type="image/webp" />
-                <img src="/img/alexey-live.jpg" width="1500" height="1000" loading="lazy" decoding="async"
-                  alt="Alexey Chudinov playing the five-string banjo on stage under blue and red lights." />
-              </picture>
-            </figure>
+        <div class="mf-landing">
+          <div class="mf-turntable">
+            <button type="button" class="mf-tt-play" aria-pressed="false" aria-label={t('music.intro.play')}>
+              <span class="mf-tt-disc">
+                <span class="mf-tt-shine" aria-hidden="true"></span>
+                <span class="mf-tt-label">
+                  <picture>
+                    <source srcset="/img/alexey-live.webp" type="image/webp" />
+                    <img src="/img/alexey-live.jpg" width="1500" height="1000" loading="lazy" decoding="async"
+                      alt="Alexey Chudinov playing the five-string banjo on stage." />
+                  </picture>
+                  <span class="mf-tt-hole" aria-hidden="true"></span>
+                </span>
+                <span class="mf-tt-cta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+              </span>
+            </button>
+            <audio class="mf-tt-audio" preload="none" src="/audio/demo-roll.mp3"></audio>
           </div>
-          <div class="mf-vinyl-notes">
-            <p class="mf-vinyl-cat">{t('music.intro.cat')}</p>
-            <h3 class="mf-vinyl-artist">{t('music.intro.artist')}</h3>
-            <p class="mf-vinyl-sub">{t('music.intro.sub')}</p>
-            <p class="mf-lede" set:html={t('music.intro')}></p>
-            <p class="mf-hint">{t('music.intro.hint')}</p>
-          </div>
+          <p class="mf-tt-cue" aria-live="polite"><span class="mf-tt-cue-tx">{t('music.intro.play')}</span></p>
+          <p class="mf-vinyl-cat">{t('music.intro.cat')}</p>
+          <h3 class="mf-vinyl-artist">{t('music.intro.artist')}</h3>
+          <p class="mf-vinyl-sub">{t('music.intro.sub')}</p>
+          <p class="mf-lede" set:html={t('music.intro')}></p>
+          <p class="mf-hint">{t('music.intro.hint')}</p>
         </div>
       </div>
 
@@ -933,8 +946,10 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
     var panels = [].slice.call(root.querySelectorAll('.mf-fp'));
     var current = 'default';
     var resetDys = null; // assigned by the dystonia widget init below
+    var stopTurntable = null; // assigned by the turntable init below
     function show(k){
       if (resetDys) resetDys(); // leaving any panel resets the dystonia tester to idle
+      if (stopTurntable) stopTurntable(); // and stops the landing record
       panels.forEach(function(p){
         var on = p.getAttribute('data-k') === k;
         p.hidden = !on;
@@ -1036,6 +1051,26 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
         if (!open){ var a = card.querySelector('audio'); if (a) a.pause(); }
       });
     });
+
+    // landing turntable: click the record to spin it, drop the tonearm and play a clip
+    var tt = root.querySelector('.mf-turntable');
+    if (tt){
+      var ttPlay = tt.querySelector('.mf-tt-play');
+      var ttAudio = tt.querySelector('.mf-tt-audio');
+      var ttCue = root.querySelector('.mf-tt-cue .mf-tt-cue-tx');
+      function ttSetCue(txt){ if (ttCue) ttCue.textContent = txt; }
+      stopTurntable = function(){
+        if (!tt.classList.contains('is-playing')) return;
+        tt.classList.remove('is-playing'); ttPlay.setAttribute('aria-pressed', 'false'); ttSetCue(mf.ttPlay);
+        if (ttAudio){ try { ttAudio.pause(); ttAudio.currentTime = 0; } catch(e){} }
+      };
+      ttPlay.addEventListener('click', function(){
+        if (tt.classList.contains('is-playing')){ stopTurntable(); return; }
+        tt.classList.add('is-playing'); ttPlay.setAttribute('aria-pressed', 'true'); ttSetCue(mf.ttPlaying);
+        if (ttAudio){ try { ttAudio.currentTime = 0; var p = ttAudio.play(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+      });
+      if (ttAudio) ttAudio.addEventListener('ended', stopTurntable);
+    }
 
     // dystonia: interactive signal tester — every task reaches the finger (hardware fine)
     // except "play banjo", which scrambles in the motor map (software) and the finger curls

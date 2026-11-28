@@ -123,6 +123,8 @@ export const en = {
   'music.intro.artist': 'Alexey Chudinov',
   'music.intro.sub': '5-string banjo · bluegrass',
   'music.intro.cat': 'soul.02 · side B',
+  'music.intro.play': 'click to play',
+  'music.intro.playing': 'now playing…',
 
   // ---- music · facts ----
   'music.fact0.h': 'history',
