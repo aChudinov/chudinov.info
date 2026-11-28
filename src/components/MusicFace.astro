@@ -15,8 +15,13 @@ const mf = {
   pluckAria: t('music.string.aria'),
   captionLeft: t('music.fact2.caption.left'),
   captionRight: t('music.fact2.caption.right'),
-  dysOk: t('music.dys.ok'),
-  dysFail: t('music.dys.fail'),
+  dysMsg: {
+    type: t('music.dys.m.type'),
+    nopicks: t('music.dys.m.nopicks'),
+    picks: t('music.dys.m.picks'),
+    imagine: t('music.dys.m.imagine'),
+    fret: t('music.dys.m.fret'),
+  },
 };
 
 // Scene card / sub-page icons — Lucide (ISC license), rendered in currentColor.
@@ -439,12 +444,23 @@ const SCENE: SceneCat[] = [
   .mface .mf-dys-task:focus-visible{outline:2.5px solid var(--mf-accent-ink);outline-offset:3px}
   .mface .mf-dys-task-play{border-color:var(--mf-accent);color:var(--mf-accent-ink)}
   .mface .mf-dys-task-play:hover{border-color:var(--mf-accent);background:color-mix(in srgb,var(--mf-accent) 12%,transparent)}
-  .mface .mf-dys-status{min-height:1.4em;margin:0;font-family:var(--mf-mono);font-size:.8rem;letter-spacing:.02em;color:var(--mf-on-paper-soft);text-align:center;transition:color .2s ease}
+  .mface .mf-dys-task-fret{border-color:#6f8a3f;color:#5c7a37}
+  .mface .mf-dys-task-fret:hover{border-color:#6f8a3f;background:color-mix(in srgb,#6f8a3f 12%,transparent)}
+  .mface .mf-dys-status{min-height:2.9em;margin:0;display:flex;align-items:center;justify-content:center;gap:.4rem;font-family:var(--mf-mono);font-size:.8rem;line-height:1.45;letter-spacing:.02em;color:var(--mf-on-paper-soft);text-align:center;transition:color .2s ease}
   .mface .mf-dys-sig.show-ok .mf-dys-status{color:#6f8a3f}
   .mface .mf-dys-sig.show-fail .mf-dys-status{color:var(--mf-accent-ink)}
+  /* loading dots shown while the signal is in flight (the result is hidden until it lands) */
+  .mface .mf-dys-dots{display:none;align-items:center;gap:.32rem}
+  .mface .mf-dys-dots i{width:6px;height:6px;border-radius:50%;background:var(--mf-accent);animation:mf-dysdot 1s ease-in-out infinite}
+  .mface .mf-dys-dots i:nth-child(2){animation-delay:.16s}
+  .mface .mf-dys-dots i:nth-child(3){animation-delay:.32s}
+  @keyframes mf-dysdot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+  .mface .mf-dys-sig.is-busy .mf-dys-dots{display:inline-flex}
+  .mface .mf-dys-sig.is-busy .mf-dys-msg{display:none}
   @media(prefers-reduced-motion:reduce){
     .mface .mf-dys-sig.is-send .mf-dys-pulse,.mface .mf-dys-sig.is-glitch .mf-dys-pulse{animation:none}
     .mface .mf-dys-brain.glitch .mf-dys-ic,.mface .mf-dys-finger.fail .mf-dys-ic{animation:none}
+    .mface .mf-dys-dots i{animation:none;opacity:.6}
   }
   .mface .mf-lh-intro{margin:0 0 1.4rem;font-size:clamp(1.02rem,1.4vw,1.18rem);line-height:1.6;color:var(--mf-on-paper);max-width:54ch}
   .mface .mf-lh-text2{margin:clamp(1.6rem,3.5vw,2.4rem) 0 1.1rem;font-size:clamp(1rem,1.3vw,1.1rem);line-height:1.6;color:var(--mf-on-paper);max-width:54ch}
@@ -795,11 +811,15 @@ const SCENE: SceneCat[] = [
             </div>
             <div class="mf-dys-tasks">
               <button type="button" class="mf-dys-task" data-task="type">{t('music.dys.t.type')}</button>
-              <button type="button" class="mf-dys-task" data-task="grab">{t('music.dys.t.grab')}</button>
-              <button type="button" class="mf-dys-task" data-task="point">{t('music.dys.t.point')}</button>
-              <button type="button" class="mf-dys-task mf-dys-task-play" data-task="play">{t('music.dys.t.play')}</button>
+              <button type="button" class="mf-dys-task" data-task="nopicks">{t('music.dys.t.nopicks')}</button>
+              <button type="button" class="mf-dys-task mf-dys-task-play" data-task="picks" data-bad>{t('music.dys.t.picks')}</button>
+              <button type="button" class="mf-dys-task mf-dys-task-play" data-task="imagine" data-bad>{t('music.dys.t.imagine')}</button>
+              <button type="button" class="mf-dys-task mf-dys-task-fret" data-task="fret">{t('music.dys.t.fret')}</button>
             </div>
-            <p class="mf-dys-status" role="status" aria-live="polite">{t('music.dys.idle')}</p>
+            <p class="mf-dys-status" role="status" aria-live="polite">
+              <span class="mf-dys-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mf-dys-msg">{t('music.dys.idle')}</span>
+            </p>
           </div>
         </div>
         <p class="mf-ptext">{t('music.dystonia.body')}</p>
@@ -942,26 +962,28 @@ const SCENE: SceneCat[] = [
       var sigPulse = sig.querySelector('.mf-dys-pulse');
       var sigBrain = sig.querySelector('.mf-dys-brain');
       var sigFinger = sig.querySelector('.mf-dys-finger');
-      var sigStatus = sig.querySelector('.mf-dys-status');
+      var sigMsg = sig.querySelector('.mf-dys-msg');
       var sigBusy = false;
-      function sigRun(task){
+      function sigRun(task, bad){
         if (sigBusy) return; sigBusy = true;
         sig.classList.remove('is-send', 'is-glitch', 'show-ok', 'show-fail');
         sigBrain.classList.remove('glitch'); sigFinger.classList.remove('ok', 'fail');
         var reduce = (function(){ try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; } })();
-        var bad = (task === 'play');
         void sigPulse.offsetWidth; // restart the pulse animation
+        sig.classList.add('is-busy');            // show the loading dots, hide the last result
         sig.classList.add(bad ? 'is-glitch' : 'is-send');
         if (bad) sigBrain.classList.add('glitch');
-        var dur = reduce ? 120 : (bad ? 1100 : 900);
+        var dur = reduce ? 160 : (bad ? 1100 : 900);
         setTimeout(function(){
-          if (bad){ sigFinger.classList.add('fail'); sig.classList.add('show-fail'); sigStatus.textContent = mf.dysFail; }
-          else { sigFinger.classList.add('ok'); sig.classList.add('show-ok'); sigStatus.textContent = mf.dysOk; }
+          sig.classList.remove('is-busy');
+          if (bad){ sigFinger.classList.add('fail'); sig.classList.add('show-fail'); }
+          else { sigFinger.classList.add('ok'); sig.classList.add('show-ok'); }
+          sigMsg.textContent = (mf.dysMsg && mf.dysMsg[task]) || '';
           sigBusy = false;
         }, dur);
       }
       [].slice.call(sig.querySelectorAll('[data-task]')).forEach(function(b){
-        b.addEventListener('click', function(){ sigRun(b.getAttribute('data-task')); });
+        b.addEventListener('click', function(){ sigRun(b.getAttribute('data-task'), b.hasAttribute('data-bad')); });
       });
     }
 
