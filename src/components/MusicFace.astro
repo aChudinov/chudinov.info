@@ -1076,9 +1076,19 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
 
     // a musical note floats up off a plucked string, fading as it rises (skipped for reduced-motion)
     var NOTES = ['♪', '♫', '♩', '♬'];
-    function noteBurst(x){
+    function noteBurst(x, ev){
       if (REDUCE || !gStrings) return;
-      var n = el('text', { 'class':'mf-svg-note', x: x, y: TOP + (BRIDGEY - TOP) * 0.32,
+      // spawn the note where the string was actually plucked (fall back to upper third for keyboard)
+      var y = TOP + (BRIDGEY - TOP) * 0.32;
+      if (ev && typeof ev.clientY === 'number' && svg && svg.getScreenCTM){
+        var ctm = svg.getScreenCTM();
+        if (ctm){
+          var sp = svg.createSVGPoint(); sp.x = ev.clientX; sp.y = ev.clientY;
+          var up = sp.matrixTransform(ctm.inverse());
+          y = Math.max(TOP, Math.min(BRIDGEY, up.y));
+        }
+      }
+      var n = el('text', { 'class':'mf-svg-note', x: x, y: y,
         'text-anchor':'middle', 'aria-hidden':'true' });
       n.textContent = NOTES[(noteBurst._i = (noteBurst._i || 0) + 1) % NOTES.length];
       gStrings.appendChild(n);
@@ -1133,7 +1143,7 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
           fill:'none', stroke:'#5b5446', 'stroke-width':GAUGE[i], 'stroke-linecap':'round' });
         g.appendChild(hit); g.appendChild(tail); g.appendChild(top);
         (function(path, x, y0, y1, k, btn){
-          function fire(){ pluck(path, x, y0, y1); noteBurst(x); selectFact(k, btn); }
+          function fire(ev){ pluck(path, x, y0, y1); noteBurst(x, ev); selectFact(k, btn); }
           btn.addEventListener('click', fire);
           btn.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fire(); } });
         })(top, xt, TOP, BRIDGEY, String(i), g);
