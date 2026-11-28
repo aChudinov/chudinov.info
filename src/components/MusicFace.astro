@@ -105,6 +105,22 @@ const SCENE: SceneCat[] = [
   ] },
 ];
 const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile = one item)
+
+// Gear — "the rig" (string 3). Banjos get a card with a photo slot; the rest is a
+// spec list. Every item/row takes an optional `note` for a short line on *why* —
+// leave it out to hide it. Add a banjo photo by setting `img: '/img/…'`.
+interface GearItem { name: string; model?: string; href?: string; img?: string; note?: string }
+const GEAR_BANJOS: GearItem[] = [
+  { name: 'Krishot', model: 'custom', img: '', note: '[a line on why — to add]' },
+  { name: 'Deering Goodtime 2', model: 'left-handed', img: '', note: '[a line on why — to add]' },
+];
+const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
+  { k: 'bridge',  items: [{ name: 'Bryan Hooper', href: 'https://bryanhooper.com' }, { name: 'Scorpion — Silvio Feretti' }], note: '[why these bridges — to add]' },
+  { k: 'capo',    items: [{ name: 'G7' }] },
+  { k: 'armrest', items: [{ name: 'BanjoLit', href: 'https://banjolit.com' }] },
+  { k: 'strap',   items: [{ name: 'BanjoLit', href: 'https://banjolit.com' }] },
+  { k: 'strings', items: [{ name: 'GHS medium-light' }] },
+];
 ---
 
 <div class="face face--music is-hidden" data-face="music" inert>
@@ -321,6 +337,30 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
 
   /* generic body paragraph for the content facts */
   .mface .mf-ptext{margin:0;color:var(--mf-on-paper);line-height:1.6;max-width:52ch;font-size:clamp(1.02rem,1.4vw,1.18rem)}
+
+  /* gear · "the rig" — instruments as cards, the rest as a spec list */
+  .mface .mf-gear{margin-top:1.5rem}
+  .mface .mf-gear-grp{font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mf-accent-ink);margin:1.9rem 0 .85rem;padding-bottom:.4rem;border-bottom:1px solid var(--mf-paper-line)}
+  .mface .mf-gear-grp:first-child{margin-top:0}
+  .mface .mf-gear-banjos{display:grid;gap:1rem}
+  @media(min-width:560px){.mface .mf-gear-banjos{grid-template-columns:1fr 1fr}}
+  .mface .mf-gear-banjo{margin:0;border:1px solid var(--mf-paper-line);border-radius:12px;overflow:hidden;background:var(--mf-paper-2);box-shadow:0 18px 38px -30px rgba(20,18,16,.5)}
+  .mface .mf-gear-pic{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#2a2622,#17130f);display:grid;place-items:center}
+  .mface .mf-gear-pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .mface .mf-gear-pic-soon{font-family:var(--mf-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,239,227,.45)}
+  .mface .mf-gear-banjo figcaption{padding:.85rem 1rem 1rem}
+  .mface .mf-gear-name{display:block;font-size:1.14rem;font-weight:800;letter-spacing:-.02em;color:var(--mf-on-paper)}
+  .mface .mf-gear-model{display:block;font-family:var(--mf-mono);font-size:.76rem;letter-spacing:.04em;color:var(--mf-on-paper-soft);margin-top:.12rem}
+  .mface .mf-gear-note{display:block;margin-top:.5rem;font-size:.9rem;line-height:1.5;color:var(--mf-on-paper-soft)}
+  .mface .mf-gear-list{margin:0;display:flex;flex-direction:column}
+  .mface .mf-gear-row{display:grid;grid-template-columns:116px minmax(0,1fr);gap:1rem;padding:.78rem 0;border-bottom:1px solid var(--mf-paper-line);align-items:baseline}
+  .mface .mf-gear-row:last-child{border-bottom:0}
+  .mface .mf-gear-k{font-family:var(--mf-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mf-on-paper-soft)}
+  .mface .mf-gear-v{margin:0;font-size:1rem;color:var(--mf-on-paper)}
+  .mface .mf-gear-v a{color:var(--mf-accent-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .mface .mf-gear-v a:hover{color:var(--mf-accent-deep)}
+  .mface .mf-gear-sep{color:var(--mf-on-paper-soft)}
+  .mface .mf-gear-v .mf-gear-note{margin-top:.3rem}
 
   /* family: two video slots (framed like the photo window; posters until clips land) */
   .mface .mf-vids{display:grid;gap:1.1rem;margin:1.6rem 0 0}
@@ -939,19 +979,48 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
         <p class="mf-dys-link">{t('music.dystonia.link')}</p>
       </div>
 
-      <!-- string 3 · media (data-k=2) — videos & pictures, filled by Alexey -->
+      <!-- string 3 · gear / "the rig" (data-k=2) — banjos as cards + a spec list -->
       <div class="mf-fp" data-k="2" hidden>
         <p class="mf-fp-h">{t('music.fact2.h')}</p>
-        <p class="mf-ptext">{t('music.media.body')}</p>
-        <div class="mf-vids">
-          <figure class="mf-vid">
-            <div class="mf-vid-stage"><span class="mf-vid-soon">{t('music.media.soon')}</span><span class="mf-play" aria-hidden="true"></span></div>
-            <figcaption class="mf-vid-cap">{t('music.media.v1')}</figcaption>
-          </figure>
-          <figure class="mf-vid">
-            <div class="mf-vid-stage"><span class="mf-vid-soon">{t('music.media.soon')}</span><span class="mf-play" aria-hidden="true"></span></div>
-            <figcaption class="mf-vid-cap">{t('music.media.v2')}</figcaption>
-          </figure>
+        <p class="mf-ptext">{t('music.gear.body')}</p>
+        <div class="mf-gear">
+          <h3 class="mf-gear-grp">{t('music.gear.instruments')}</h3>
+          <div class="mf-gear-banjos">
+            {GEAR_BANJOS.map((b) => (
+              <figure class="mf-gear-banjo">
+                <div class="mf-gear-pic">
+                  {b.img ? <img src={b.img} alt={b.name} loading="lazy" decoding="async" /> : <span class="mf-gear-pic-soon">{t('music.gear.soon')}</span>}
+                </div>
+                <figcaption>
+                  <span class="mf-gear-name">{b.name}</span>
+                  <span class="mf-gear-model">{b.model}</span>
+                  {b.note && <p class="mf-gear-note">{b.note}</p>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <h3 class="mf-gear-grp">{t('music.gear.setup')}</h3>
+          <dl class="mf-gear-list">
+            {GEAR_SETUP.map((row) => (
+              <div class="mf-gear-row">
+                <dt class="mf-gear-k">{row.k}</dt>
+                <dd class="mf-gear-v">
+                  <span class="mf-gear-vmain">
+                    {row.items.map((it, i) => (
+                      <>
+                        {i > 0 && <span class="mf-gear-sep"> · </span>}
+                        {it.href
+                          ? <a href={it.href} target="_blank" rel="noopener noreferrer">{it.name}</a>
+                          : <span>{it.name}</span>}
+                      </>
+                    ))}
+                  </span>
+                  {row.note && <span class="mf-gear-note">{row.note}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </div>
