@@ -248,22 +248,25 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
   .mface .mf-landing .mf-hint{margin:1.2rem 0 0}
   @media(prefers-reduced-motion:reduce){.mface .mf-turntable.is-playing .mf-tt-disc{animation:none}}
 
-  /* home: editorial stage hero — the live photo warmed to the palette, name set over it */
-  .mface .mf-hero{max-width:560px}
-  .mface .mf-hero-fig{position:relative;margin:0;border-radius:14px;overflow:hidden;aspect-ratio:16/11;box-shadow:0 34px 60px -30px rgba(20,18,16,.55)}
-  .mface .mf-hero-fig img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 32%;
-    filter:grayscale(.3) sepia(.42) saturate(.9) contrast(1.06) brightness(.97)}
-  .mface .mf-hero-fig::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(20,18,16,0) 36%,rgba(20,18,16,.32) 60%,rgba(20,18,16,.88) 100%)}
-  .mface .mf-hero-spot{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
-    background:radial-gradient(56% 46% at 52% 24%,rgba(217,138,31,.32),transparent 68%)}
-  .mface .mf-hero-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:.18rem;
-    padding:clamp(1rem,3vw,1.7rem)}
-  .mface .mf-hero-eyebrow{font-family:var(--mf-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mf-accent)}
-  .mface .mf-hero-name{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.025em;line-height:1.02;color:#fff;text-wrap:balance}
-  .mface .mf-hero-role{font-family:var(--mf-mono);font-size:.82rem;letter-spacing:.04em;color:rgba(255,255,255,.82)}
-  .mface .mf-hero .mf-lede{margin:1.3rem 0 0}
+  /* home: the live photo as a 35mm film frame — image 36×24 (3:2) inside the 35mm strip, full column width */
+  .mface .mf-hero{max-width:none}
+  .mface .mf-film{position:relative;width:100%;margin:0;background:#131110;border-radius:6px;overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:0 34px 60px -30px rgba(20,18,16,.55)}
+  .mface .mf-film-row{position:relative;width:100%;height:clamp(26px,3.6vw,38px);
+    display:flex;align-items:center;justify-content:space-between;padding:0 2.4%}
+  .mface .mf-film-hole{flex:0 0 2.3%;height:38%;background:#d9cdb0;border-radius:3px}
+  .mface .mf-film-pic{position:relative;width:100%;aspect-ratio:36 / 24;overflow:hidden;background:#000}
+  .mface .mf-film-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 26%;
+    filter:grayscale(.08) contrast(1.05) saturate(.98);transition:transform .55s var(--mf-ease)}
+  .mface .mf-film:hover .mf-film-pic img{transform:scale(1.03)}
+  .mface .mf-film-no{position:absolute;left:14px;top:12px;z-index:2;font-family:var(--mf-mono);font-size:.72rem;
+    letter-spacing:.14em;color:#f3cd97;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+  .mface .mf-film-meta{font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mf-accent-ink);margin:1.2rem 0 .15rem}
+  .mface .mf-film-name{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.025em;line-height:1;color:var(--mf-on-paper);margin:.1rem 0 .25rem;text-wrap:balance}
+  .mface .mf-film-role{font-family:var(--mf-mono);font-size:.82rem;letter-spacing:.04em;color:var(--mf-on-paper-soft)}
+  .mface .mf-hero .mf-lede{margin:1.1rem 0 0}
   .mface .mf-hero .mf-hint{margin:1.2rem 0 0}
+  @media(prefers-reduced-motion:reduce){.mface .mf-film:hover .mf-film-pic img{transform:none}}
 
   /* collaborations: the vinyl IS the audio player — record on top (with a stylus), controls below */
   .mface .mf-player{display:flex;flex-direction:column;align-items:center;gap:1.3rem}
@@ -679,22 +682,24 @@ const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile
 
     <!-- FACT STAGE -->
     <div class="mf-stage" aria-live="polite">
-      <!-- default: editorial stage hero — big duotone/spotlit live photo with name over it -->
+      <!-- default: the live photo as a 35mm film frame — sprockets top/bottom, 36×24 image, name below -->
       <div class="mf-fp mf-fp-intro" data-k="default">
         <div class="mf-hero">
-          <figure class="mf-hero-fig">
-            <picture>
-              <source srcset="/img/alexey-live.webp" type="image/webp" />
-              <img src="/img/alexey-live.jpg" width="1500" height="1000" loading="lazy" decoding="async"
-                alt="Alexey Chudinov playing the five-string banjo on stage under stage lights." />
-            </picture>
-            <span class="mf-hero-spot" aria-hidden="true"></span>
-            <figcaption class="mf-hero-cap">
-              <span class="mf-hero-eyebrow">{t('music.intro.cat')}</span>
-              <span class="mf-hero-name">{t('music.intro.artist')}</span>
-              <span class="mf-hero-role">{t('music.intro.sub')}</span>
-            </figcaption>
+          <figure class="mf-film">
+            <div class="mf-film-row mf-film-row--t" aria-hidden="true">{Array.from({ length: 18 }).map(() => (<span class="mf-film-hole"></span>))}</div>
+            <div class="mf-film-pic">
+              <span class="mf-film-no">02 ▸ 5-string</span>
+              <picture>
+                <source srcset="/img/alexey-live.webp" type="image/webp" />
+                <img src="/img/alexey-live.jpg" width="1500" height="1000" loading="lazy" decoding="async"
+                  alt="Alexey Chudinov playing the five-string banjo on stage under stage lights." />
+              </picture>
+            </div>
+            <div class="mf-film-row mf-film-row--b" aria-hidden="true">{Array.from({ length: 18 }).map(() => (<span class="mf-film-hole"></span>))}</div>
           </figure>
+          <p class="mf-film-meta">{t('music.intro.cat')}</p>
+          <p class="mf-film-name">{t('music.intro.artist')}</p>
+          <p class="mf-film-role">{t('music.intro.sub')}</p>
           <p class="mf-lede" set:html={t('music.intro')}></p>
           <p class="mf-hint">{t('music.intro.hint')}</p>
         </div>
