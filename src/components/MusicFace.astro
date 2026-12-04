@@ -47,14 +47,33 @@ const ICON_MEDIA: Record<string, string> = {
 // Scene sub-page content. `real` pages hold true entries (camps); the rest are
 // clearly-marked SAMPLE placeholders to be replaced (and translated) later.
 interface SceneMedia { kind: 'video' | 'photos' | 'audio'; yt?: string; poster?: string; caption?: string; images?: { src: string; alt: string }[]; src?: string; title?: string }
-interface SceneItem { name: string; year?: string; role?: string; place?: string; txt: string; body?: string; note?: string; logo?: string; href?: string; media?: SceneMedia }
+// an entry's body is a free sequence of blocks — text/heading/note interleaved with
+// media (video/photos/audio), in any order and repeated as needed.
+type SceneBlock = { kind: 'text' | 'heading' | 'note'; text: string } | SceneMedia;
+interface SceneItem { name: string; year?: string; role?: string; place?: string; txt: string; note?: string; logo?: string; photo?: string; href?: string; blocks?: SceneBlock[] }
 interface SceneCat { id: string; tagKey: any; bodyKey: any; real?: boolean; collapsible?: boolean; items: SceneItem[] }
 // deterministic pseudo-waveform for the little audio player (no Math.random at build)
 const WAVE = Array.from({ length: 44 }, (_, i) => +(0.26 + 0.74 * Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23))).toFixed(3));
 
-const sceneItems = (cats: SceneCat[]) => cats.flatMap((cat) => cat.items.map((it, i) => ({ ...it, cat: cat.id, catTagKey: cat.tagKey, iid: `${cat.id}-${i}` })));
+const MEDIA_KINDS = new Set(['video', 'photos', 'audio']);
+const sceneItems = (cats: SceneCat[]) => cats.flatMap((cat) => cat.items.map((it, i) => {
+  // tile glyph when there's no logo/photo: projects show their first media kind, the rest show their category
+  const mb = it.blocks?.find((b) => MEDIA_KINDS.has(b.kind));
+  const micon = cat.id === 'projects' ? ((mb && ICON_MEDIA[mb.kind]) || ICON_MEDIA.text) : (ICON[cat.id] || ICON_MEDIA.text);
+  return { ...it, cat: cat.id, catTagKey: cat.tagKey, iid: `${cat.id}-${i}`, micon };
+}));
 const SCENE: SceneCat[] = [
   { id: 'bands', tagKey: 'music.scene.c1t' as const, bodyKey: 'music.scene.c1b' as const, real: true, items: [
+    { name: 'Bluegrass Cookies',
+      txt: 'Our take on Béla Fleck’s “Natchez Trace.”',
+      note: '[my note — to update]',
+      photo: '/img/band-bluegrass-cookies.jpg',
+      // a free mix of blocks — add/reorder/repeat text, video, audio and photos freely
+      blocks: [
+        { kind: 'video', yt: 'Ni7aZ1fQ-GM', caption: 'Natchez Trace — Béla Fleck (video)' },
+        { kind: 'text', text: '[a few words about this recording — to add]' },
+        { kind: 'audio', src: '/audio/bluegrass-cookies-natchez-trace.mp3', title: 'Natchez Trace — Béla Fleck (audio)' },
+      ] },
     { name: 'Barbecue', year: '2016 – now', place: 'Czech Republic', logo: '/img/band-barbecue.png',
       txt: 'A Czech bluegrass band — traditional and modern tunes with originals, played with plenty of energy and humour.',
       note: 'The band I play in — originals and standards, a lot of laughs, and most of my time on stage. [my note — to update]',
@@ -88,23 +107,52 @@ const SCENE: SceneCat[] = [
       href: 'https://minieracustica.eu' },
   ] },
   { id: 'projects', tagKey: 'music.scene.c4t' as const, bodyKey: 'music.scene.c4b' as const, real: true, collapsible: true, items: [
+    { name: 'Pavel Plamenev', txt: 'A collaboration with Pavel Plamenev.',
+      blocks: [
+        { kind: 'text', text: '[Longer write-up — to add.]' },
+        { kind: 'audio', src: '/audio/pavel-plamenev-tebya-potselovat.mp3', title: 'Тебя поцеловать — Павел Пламенев' },
+      ] },
+    { name: 'Olga Egorova', txt: 'A collaboration with Olga Egorova.',
+      blocks: [
+        { kind: 'video', yt: 'KJzE1YUtpRg' },
+      ] },
+    { name: 'Pop-Music.ru', txt: 'Video banjo reviews for the Pop-Music.ru shop.',
+      href: 'https://pop-music.ru',
+      blocks: [
+        { kind: 'text', text: 'A series of banjo reviews I filmed for the music shop Pop-Music.ru.' },
+        { kind: 'video', yt: 'M-rIkcjQJdc' },
+        { kind: 'video', yt: 'tJ3UY3qcX-I' },
+        { kind: 'video', yt: 'LYJKGUuZh_M' },
+        { kind: 'video', yt: 'HlqtCyZPKwQ' },
+        { kind: 'text', text: 'And a mandolin review I joined in on — with some banjo at the end.' },
+        { kind: 'video', yt: 'HC4f5gUkLME' },
+      ] },
     { name: 'Studio session', txt: 'A guest recording with friends.',
-      body: '[Longer write-up goes here — how it came together, who played, what came out of it. Opens with the item.] This one carries an audio clip.',
-      media: { kind: 'audio', src: '/audio/demo-roll.mp3', title: 'forward roll — demo' } },
+      blocks: [
+        { kind: 'text', text: '[Longer write-up goes here — how it came together, who played, what came out of it.] This one carries an audio clip.' },
+        { kind: 'audio', src: '/audio/demo-roll.mp3', title: 'forward roll — demo' },
+      ] },
     { name: 'Live guest spot', txt: 'Sitting in with another band.',
-      body: '[Longer write-up goes here. A photo or two (up to three) open below.]',
-      media: { kind: 'photos', images: [
-        { src: '/img/alexey-live.jpg', alt: 'Alexey playing banjo live on stage' },
-        { src: '/img/father-guitar.jpg', alt: 'A guitar performance still' },
-      ] } },
+      blocks: [
+        { kind: 'text', text: '[Longer write-up goes here. A photo or two (up to three) open below.]' },
+        { kind: 'photos', images: [
+          { src: '/img/alexey-live.jpg', alt: 'Alexey playing banjo live on stage' },
+          { src: '/img/father-guitar.jpg', alt: 'A guitar performance still' },
+        ] },
+      ] },
     { name: 'Video collab', txt: 'A filmed collaboration.',
-      body: '[Longer write-up goes here. A video drops in below.]',
-      media: { kind: 'video', caption: 'a collab clip' } },
+      blocks: [
+        { kind: 'text', text: '[Longer write-up goes here. A video drops in below.]' },
+        { kind: 'video', caption: 'a collab clip' },
+      ] },
     { name: 'A written note', txt: 'A text-only collaboration — no logo, no media, just words.',
-      body: '[Pure-text entry — a story, a credit, a liner note. Replace with the real thing.]' },
+      blocks: [{ kind: 'text', text: '[Pure-text entry — a story, a credit, a liner note. Replace with the real thing.]' }] },
   ] },
 ];
 const SCENE_ITEMS = sceneItems(SCENE); // flat list for the logo wall (each tile = one item)
+// YouTube preview frame — maxresdefault (1280px, crisp on retina, native 16:9); the img's
+// onerror falls back to hqdefault (always present) for any video that has no maxres.
+const ytPoster = (yt?: string, poster?: string) => poster ?? (yt ? `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg` : undefined);
 
 // Gear — "the rig" (string 3). Banjos get a card with a photo slot; the rest is a
 // spec list. Every item/row takes an optional `note` for a short line on *why* —
@@ -368,7 +416,7 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
   /* a video tucked under a single timeline entry */
   .mface .mf-tl-vid{max-width:340px;margin:.9rem 0 .2rem}
   .mface .mf-vid{border:1px solid var(--mf-paper-line);border-radius:11px;overflow:hidden;background:var(--mf-paper-2);box-shadow:0 20px 40px -32px rgba(20,18,16,.5)}
-  .mface .mf-vid-stage{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#2a2622,#1b1712);display:grid;place-items:center}
+  .mface .mf-vid-stage{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#2a2622,#1b1712);display:grid;place-items:center}
   .mface .mf-play{width:46px;height:46px;border-radius:50%;background:rgba(243,241,234,.92);display:grid;place-items:center}
   .mface .mf-play::before{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #1b1712;margin-left:3px}
   .mface .mf-vid-soon{position:absolute;top:.6rem;right:.6rem;font-family:var(--mf-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mf-on-ink);background:rgba(20,18,16,.5);padding:.2rem .5rem;border-radius:999px}
@@ -444,6 +492,10 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
   .mface .mf-tile:focus-visible{outline:2.5px solid var(--mf-accent-ink);outline-offset:3px}
   .mface .mf-tile-logo{aspect-ratio:1;display:grid;place-items:center;background:#fff;border:1px solid var(--mf-paper-line);border-radius:9px;overflow:hidden}
   .mface .mf-tile-logo img{max-width:100%;max-height:100%;object-fit:contain;padding:7px}
+  .mface .mf-tile-logo .mf-tile-cover{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;padding:0}
+  /* a photo (not a logo) heading a scene entry — e.g. a band shot */
+  .mface .mf-entry-photo{margin:0 auto 1.2rem;max-width:520px;border-radius:12px;overflow:hidden;border:1px solid var(--mf-paper-line);box-shadow:0 22px 42px -30px rgba(20,18,16,.5)}
+  .mface .mf-entry-photo img{display:block;width:100%;height:auto}
   .mface .mf-tile-ic{color:var(--mf-accent-ink)}
   .mface .mf-tile-ic svg{width:26px;height:26px}
   .mface .mf-tile-name{font-size:.9rem;font-weight:650;color:var(--mf-on-paper);line-height:1.25}
@@ -494,9 +546,9 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
     .mface .mf-entry--rich .mf-entry-logo{height:120px;margin:0}
   }
   /* project media: video (reuses .mf-vid), photos, audio */
-  .mface .mf-proj-media{margin-top:.95rem}
+  .mface .mf-proj-media{margin-top:.95rem;margin-inline:auto}
   .mface .mf-vid.mf-proj-media{max-width:420px}
-  .mface .mf-photos{display:grid;gap:.6rem}
+  .mface .mf-photos{display:grid;gap:.6rem;justify-content:center}
   .mface .mf-photos[data-n="1"]{grid-template-columns:minmax(0,360px)}
   .mface .mf-photos[data-n="2"]{grid-template-columns:1fr 1fr}
   .mface .mf-photos[data-n="3"]{grid-template-columns:1fr 1fr 1fr}
@@ -559,6 +611,10 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
   .mface .mf-collap-inner{overflow:hidden;min-height:0;padding:0 1.15rem 0 calc(1.15rem + 42px + .9rem)}
   .mface .mf-collap.is-open .mf-collap-inner{padding-bottom:1.3rem}
   .mface .mf-collap-body{margin:0;color:var(--mf-on-paper);line-height:1.6;max-width:60ch}
+  /* free-form entry body blocks (text/heading interleaved with media) */
+  .mface .mf-block-text{margin:1.1rem 0 0;color:var(--mf-on-paper);line-height:1.62;max-width:56ch}
+  .mface .mf-block-h{margin:1.5rem 0 .2rem;font-size:1.08rem;font-weight:800;letter-spacing:-.01em;color:var(--mf-on-paper)}
+  .mface .mf-block-text + .mf-proj-media,.mface .mf-block-h + .mf-proj-media{margin-top:1.1rem}
   /* staggered reveal of the opened content */
   .mface .mf-collap-inner > *{opacity:0;transform:translateY(8px);transition:opacity .35s var(--mf-ease),transform .35s var(--mf-ease)}
   .mface .mf-collap.is-open .mf-collap-inner > :nth-child(1){opacity:1;transform:none;transition-delay:.1s}
@@ -799,7 +855,9 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
                 <span class="mf-tile-logo">
                   {it.logo
                     ? <img src={it.logo} alt="" loading="lazy" decoding="async" />
-                    : <span class="mf-tile-ic" aria-hidden="true" set:html={ICON_MEDIA[(it.media && it.media.kind) || 'text'] || ICON_MEDIA.text} />}
+                    : it.photo
+                    ? <img class="mf-tile-cover" src={it.photo} alt="" loading="lazy" decoding="async" />
+                    : <span class="mf-tile-ic" aria-hidden="true" set:html={it.micon} />}
                 </span>
                 <span class="mf-tile-name">{it.name}</span>
                 <span class="mf-tile-type">{t(it.catTagKey)}</span>
@@ -813,60 +871,67 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
             <article class:list={["mf-entry", { "mf-entry--rich": it.logo }]}>
               {it.logo && <span class="mf-entry-logo"><img src={it.logo} alt={`${it.name} logo`} loading="lazy" decoding="async" /></span>}
               <div class="mf-entry-main">
+                {it.photo && <figure class="mf-entry-photo"><img src={it.photo} alt={it.name} loading="lazy" decoding="async" /></figure>}
                 <div class="mf-entry-top">
                   <h4 class="mf-entry-name">{it.name}</h4>
                   {it.year && <span class="mf-entry-year">{it.year}</span>}
                 </div>
                 {(it.place || it.role) && <p class="mf-entry-role">{it.place || it.role}</p>}
                 <p class="mf-entry-txt">{it.txt}</p>
-                {it.body && <p class="mf-collap-body">{it.body}</p>}
                 {it.note && <p class="mf-entry-note">{it.note}</p>}
-                {it.media?.kind === 'video' && (
-                  <figure class="mf-vid mf-proj-media">
-                    <div class="mf-vid-stage">
-                      {it.media.yt ? (
-                        <button type="button" class="mf-yt" data-yt={it.media.yt} aria-label="Play clip (opens a YouTube player)">
-                          {it.media.poster && <img class="mf-yt-poster" src={it.media.poster} loading="lazy" decoding="async" alt="" />}
-                          <span class="mf-play" aria-hidden="true"></span>
-                        </button>
-                      ) : (
-                        <><span class="mf-vid-soon">{t('music.media.soon')}</span><span class="mf-play" aria-hidden="true"></span></>
-                      )}
-                    </div>
-                    {it.media.caption && <figcaption class="mf-vid-cap">{it.media.caption}</figcaption>}
-                  </figure>
-                )}
-                {it.media?.kind === 'photos' && (
-                  <div class="mf-photos mf-proj-media" data-n={String(it.media.images?.length ?? 0)}>
-                    {it.media.images?.map((p) => (
-                      <figure class="mf-photo"><img src={p.src} alt={p.alt} loading="lazy" decoding="async" /></figure>
-                    ))}
-                  </div>
-                )}
-                {it.media?.kind === 'audio' && (
-                  <div class="mf-player mf-proj-media">
-                    <div class="mf-turntable mf-turntable--sm">
-                      <div class="mf-tt-disc">
-                        <span class="mf-tt-shine" aria-hidden="true"></span>
-                        <span class="mf-tt-label mf-tt-label--amber" aria-hidden="true"><span class="mf-tt-note">♪</span></span>
+                {it.blocks?.map((m) => (
+                  <>
+                    {m.kind === 'heading' && <h5 class="mf-block-h">{m.text}</h5>}
+                    {m.kind === 'text' && <p class="mf-block-text">{m.text}</p>}
+                    {m.kind === 'note' && <p class="mf-entry-note">{m.text}</p>}
+                    {m.kind === 'video' && (
+                      <figure class="mf-vid mf-proj-media">
+                        <div class="mf-vid-stage">
+                          {m.yt ? (
+                            <button type="button" class="mf-yt" data-yt={m.yt} aria-label="Play clip (opens a YouTube player)">
+                              {ytPoster(m.yt, m.poster) && <img class="mf-yt-poster" src={ytPoster(m.yt, m.poster)} onerror={!m.poster && m.yt ? `this.onerror=null;this.src='https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg'` : undefined} loading="lazy" decoding="async" alt="" />}
+                              <span class="mf-play" aria-hidden="true"></span>
+                            </button>
+                          ) : (
+                            <><span class="mf-vid-soon">{t('music.family.soon')}</span><span class="mf-play" aria-hidden="true"></span></>
+                          )}
+                        </div>
+                        {m.caption && <figcaption class="mf-vid-cap">{m.caption}</figcaption>}
+                      </figure>
+                    )}
+                    {m.kind === 'photos' && (
+                      <div class="mf-photos mf-proj-media" data-n={String(m.images?.length ?? 0)}>
+                        {m.images?.map((p) => (
+                          <figure class="mf-photo"><img src={p.src} alt={p.alt} loading="lazy" decoding="async" /></figure>
+                        ))}
                       </div>
-                      <span class="mf-tonearm" aria-hidden="true"><span class="mf-tonearm-head"></span></span>
-                    </div>
-                    <div class="mf-audio" data-audio>
-                      <button type="button" class="mf-audio-btn" aria-label="Play">
-                        <svg class="mf-audio-ic mf-audio-ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                        <svg class="mf-audio-ic mf-audio-ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-                      </button>
-                      <div class="mf-audio-body">
-                        <div class="mf-audio-head"><span class="mf-audio-title">{it.media.title}</span><span class="mf-audio-time">0:00</span></div>
-                        <div class="mf-audio-wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                          {WAVE.map((h, i) => <span class="mf-audio-bar" style={`--h:${h};--i:${i}`}></span>)}
+                    )}
+                    {m.kind === 'audio' && (
+                      <div class="mf-player mf-proj-media">
+                        <div class="mf-turntable mf-turntable--sm">
+                          <div class="mf-tt-disc">
+                            <span class="mf-tt-shine" aria-hidden="true"></span>
+                            <span class="mf-tt-label mf-tt-label--amber" aria-hidden="true"><span class="mf-tt-note">♪</span></span>
+                          </div>
+                          <span class="mf-tonearm" aria-hidden="true"><span class="mf-tonearm-head"></span></span>
+                        </div>
+                        <div class="mf-audio" data-audio>
+                          <button type="button" class="mf-audio-btn" aria-label="Play">
+                            <svg class="mf-audio-ic mf-audio-ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                            <svg class="mf-audio-ic mf-audio-ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                          </button>
+                          <div class="mf-audio-body">
+                            <div class="mf-audio-head"><span class="mf-audio-title">{m.title}</span><span class="mf-audio-time">0:00</span></div>
+                            <div class="mf-audio-wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                              {WAVE.map((h, i) => <span class="mf-audio-bar" style={`--h:${h};--i:${i}`}></span>)}
+                            </div>
+                          </div>
+                          <audio preload="metadata" src={m.src}></audio>
                         </div>
                       </div>
-                      <audio preload="metadata" src={it.media.src}></audio>
-                    </div>
-                  </div>
-                )}
+                    )}
+                  </>
+                ))}
                 {it.href && <a class="mf-entry-go mf-entry-golink" href={it.href} target="_blank" rel="noopener noreferrer">{t('music.scene.visit')} <span class="mf-entry-ext" aria-hidden="true">↗</span></a>}
               </div>
             </article>
