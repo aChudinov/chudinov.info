@@ -74,6 +74,13 @@ const SCENE: SceneCat[] = [
         { kind: 'text', text: '[a few words about this recording — to add]' },
         { kind: 'audio', src: '/audio/bluegrass-cookies-natchez-trace.mp3', title: 'Natchez Trace — Béla Fleck (audio)' },
       ] },
+    { name: 'Drunken Sailors Band',
+      txt: '[short description — to add]',
+      note: '[my note — to update]',
+      blocks: [
+        { kind: 'video', yt: 'jNaZ6WfnZww' },
+        { kind: 'video', yt: 'bufs0Bg5-aY' },
+      ] },
     { name: 'Barbecue', year: '2016 – now', place: 'Czech Republic', logo: '/img/band-barbecue.png',
       txt: 'A Czech bluegrass band — traditional and modern tunes with originals, played with plenty of energy and humour.',
       note: 'The band I play in — originals and standards, a lot of laughs, and most of my time on stage. [my note — to update]',
@@ -493,9 +500,6 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
   .mface .mf-tile-logo{aspect-ratio:1;display:grid;place-items:center;background:#fff;border:1px solid var(--mf-paper-line);border-radius:9px;overflow:hidden}
   .mface .mf-tile-logo img{max-width:100%;max-height:100%;object-fit:contain;padding:7px}
   .mface .mf-tile-logo .mf-tile-cover{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;padding:0}
-  /* a photo (not a logo) heading a scene entry — e.g. a band shot */
-  .mface .mf-entry-photo{margin:0 auto 1.2rem;max-width:520px;border-radius:12px;overflow:hidden;border:1px solid var(--mf-paper-line);box-shadow:0 22px 42px -30px rgba(20,18,16,.5)}
-  .mface .mf-entry-photo img{display:block;width:100%;height:auto}
   .mface .mf-tile-ic{color:var(--mf-accent-ink)}
   .mface .mf-tile-ic svg{width:26px;height:26px}
   .mface .mf-tile-name{font-size:.9rem;font-weight:650;color:var(--mf-on-paper);line-height:1.25}
@@ -524,7 +528,7 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
   .mface .mf-sample::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mf-accent);opacity:.75}
   .mface .mf-entries{display:grid;gap:.9rem;margin:.9rem 0 0}
   @media(min-width:560px){.mface .mf-entries{grid-template-columns:1fr 1fr}}
-  .mface .mf-entry{display:block;padding:1rem 1.1rem;background:var(--mf-paper-2);border:1px solid var(--mf-paper-line);border-radius:10px;
+  .mface .mf-entry{display:block;padding:clamp(1.2rem,3vw,1.8rem);background:var(--mf-paper-2);border:1px solid var(--mf-paper-line);border-radius:14px;
     box-shadow:0 24px 44px -32px rgba(20,18,16,.5)}
   /* entries that link out (e.g. camps) behave like cards */
   .mface a.mf-entry{color:inherit;text-decoration:none;cursor:pointer;transition:border-color .2s ease,transform .2s var(--mf-ease),box-shadow .25s ease}
@@ -534,17 +538,8 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
     font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mf-accent-ink)}
   .mface .mf-entry-ext{display:inline-block;transition:transform .2s var(--mf-ease)}
   .mface a.mf-entry:hover .mf-entry-ext{transform:translate(2px,-2px)}
-  /* rich entries (camps): logo + a personal note. One column; logo left on wider screens */
-  .mface .mf-entries--rich{grid-template-columns:1fr}
-  .mface .mf-entry-logo{display:flex;align-items:center;justify-content:center;height:78px;margin-bottom:.95rem;
-    padding:.6rem .8rem;background:#fff;border:1px solid var(--mf-paper-line);border-radius:9px}
-  .mface .mf-entry-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
-  .mface .mf-entry-note{margin:.7rem 0 0;padding-left:.75rem;border-left:2px solid var(--mf-accent);
+  .mface .mf-entry-note{margin:1rem 0 0;padding-left:.75rem;border-left:2px solid var(--mf-accent);
     color:var(--mf-on-paper);font-size:.9rem;line-height:1.55;font-style:italic}
-  @media(min-width:620px){
-    .mface .mf-entry--rich{display:grid;grid-template-columns:150px 1fr;column-gap:1.5rem;align-items:center;padding:1.25rem 1.35rem}
-    .mface .mf-entry--rich .mf-entry-logo{height:120px;margin:0}
-  }
   /* project media: video (reuses .mf-vid), photos, audio */
   .mface .mf-proj-media{margin-top:.95rem;margin-inline:auto}
   .mface .mf-vid.mf-proj-media{max-width:420px}
@@ -625,11 +620,23 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
     .mface .mf-collap:hover{transform:none}
     .mface .mf-collap-inner > *{opacity:1;transform:none}
   }
-  .mface .mf-entry-top{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
-  .mface .mf-entry-name{margin:0;font-size:1rem;font-weight:650;color:var(--mf-on-paper);line-height:1.3}
-  .mface .mf-entry-year{flex:none;font-family:var(--mf-mono);font-size:.72rem;color:var(--mf-accent-ink)}
-  .mface .mf-entry-role{margin:.35rem 0 0;font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.03em;color:var(--mf-on-paper-soft)}
-  .mface .mf-entry-txt{margin:.5rem 0 0;color:var(--mf-on-paper-soft);font-size:.9rem;line-height:1.5}
+  /* unified entry header: eyebrow · title, hairline rule, then an identity strip (image + short desc) */
+  .mface .mf-entry-head{border-bottom:1px solid var(--mf-paper-line);padding-bottom:.85rem}
+  .mface .mf-entry-eyebrow{display:block;font-family:var(--mf-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mf-accent-ink)}
+  .mface .mf-entry-name{margin:.4rem 0 0;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--mf-on-paper)}
+  .mface .mf-entry-id{display:flex;align-items:center;gap:1.1rem;margin:1.1rem 0 0;padding:.9rem 1rem;background:var(--mf-paper);border:1px solid var(--mf-paper-line);border-radius:12px}
+  .mface .mf-entry-mark{flex:none;height:92px;border-radius:9px;overflow:hidden;display:grid;place-items:center;border:1px solid var(--mf-paper-line)}
+  .mface .mf-entry-mark[data-kind="logo"]{width:92px;background:#fff}
+  .mface .mf-entry-mark[data-kind="logo"] img{max-width:76%;max-height:76%;object-fit:contain}
+  .mface .mf-entry-mark[data-kind="photo"]{width:138px;background:#000}
+  .mface .mf-entry-mark[data-kind="photo"] img{width:100%;height:100%;object-fit:cover}
+  .mface .mf-entry-mark[data-kind="icon"]{width:92px;background:var(--mf-paper-2);color:var(--mf-accent-ink)}
+  .mface .mf-entry-mark-ic svg{width:34px;height:34px;display:block}
+  .mface .mf-entry-txt{margin:0;color:var(--mf-on-paper);font-size:.98rem;line-height:1.55}
+  @media(max-width:560px){
+    .mface .mf-entry-id{flex-direction:column;align-items:flex-start;gap:.85rem}
+    .mface .mf-entry-mark[data-kind="photo"]{width:100%;height:150px}
+  }
   @media(prefers-reduced-motion:reduce){.mface .mf-scene:not([hidden]){animation:none}}
 
   /* dystonia link + left-handed intro */
@@ -868,17 +875,22 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
         {SCENE_ITEMS.map((it) => (
           <div class="mf-scene mf-sub mf-item" data-sv={it.iid} hidden>
             <button type="button" class="mf-back" data-back><span aria-hidden="true">←</span> {t('music.scene.back')}</button>
-            <article class:list={["mf-entry", { "mf-entry--rich": it.logo }]}>
-              {it.logo && <span class="mf-entry-logo"><img src={it.logo} alt={`${it.name} logo`} loading="lazy" decoding="async" /></span>}
-              <div class="mf-entry-main">
-                {it.photo && <figure class="mf-entry-photo"><img src={it.photo} alt={it.name} loading="lazy" decoding="async" /></figure>}
-                <div class="mf-entry-top">
-                  <h4 class="mf-entry-name">{it.name}</h4>
-                  {it.year && <span class="mf-entry-year">{it.year}</span>}
-                </div>
-                {(it.place || it.role) && <p class="mf-entry-role">{it.place || it.role}</p>}
+            <article class="mf-entry">
+              <header class="mf-entry-head">
+                <span class="mf-entry-eyebrow">{[t(it.catTagKey), it.year, it.place || it.role].filter(Boolean).join(' · ')}</span>
+                <h4 class="mf-entry-name">{it.name}</h4>
+              </header>
+              <div class="mf-entry-id">
+                <span class="mf-entry-mark" data-kind={it.logo ? 'logo' : (it.photo ? 'photo' : 'icon')}>
+                  {it.logo
+                    ? <img src={it.logo} alt={`${it.name} logo`} loading="lazy" decoding="async" />
+                    : it.photo
+                    ? <img src={it.photo} alt={it.name} loading="lazy" decoding="async" />
+                    : <span class="mf-entry-mark-ic" aria-hidden="true" set:html={it.micon} />}
+                </span>
                 <p class="mf-entry-txt">{it.txt}</p>
-                {it.note && <p class="mf-entry-note">{it.note}</p>}
+              </div>
+              {it.note && <p class="mf-entry-note">{it.note}</p>}
                 {it.blocks?.map((m) => (
                   <>
                     {m.kind === 'heading' && <h5 class="mf-block-h">{m.text}</h5>}
@@ -889,7 +901,7 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
                         <div class="mf-vid-stage">
                           {m.yt ? (
                             <button type="button" class="mf-yt" data-yt={m.yt} aria-label="Play clip (opens a YouTube player)">
-                              {ytPoster(m.yt, m.poster) && <img class="mf-yt-poster" src={ytPoster(m.yt, m.poster)} onerror={!m.poster && m.yt ? `this.onerror=null;this.src='https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg'` : undefined} loading="lazy" decoding="async" alt="" />}
+                              {ytPoster(m.yt, m.poster) && <img class="mf-yt-poster" src={ytPoster(m.yt, m.poster)} onload={!m.poster && m.yt ? `if(this.naturalWidth<=120){this.onerror=null;this.src='https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg'}` : undefined} onerror={!m.poster && m.yt ? `this.onerror=null;this.src='https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg'` : undefined} loading="lazy" decoding="async" alt="" />}
                               <span class="mf-play" aria-hidden="true"></span>
                             </button>
                           ) : (
@@ -933,7 +945,6 @@ const GEAR_SETUP: { k: string; items: GearItem[]; note?: string }[] = [
                   </>
                 ))}
                 {it.href && <a class="mf-entry-go mf-entry-golink" href={it.href} target="_blank" rel="noopener noreferrer">{t('music.scene.visit')} <span class="mf-entry-ext" aria-hidden="true">↗</span></a>}
-              </div>
             </article>
           </div>
         ))}
